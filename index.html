@@ -518,7 +518,7 @@ td.num{text-align:right}
 <div class="modal" id="modal" hidden><div class="mbox" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 
-<script>window.__VERSION__="20261218-6";</script>
+<script>window.__VERSION__="20261218-7";</script>
 <script>
 /* ---- Supabase: auth + REST, no dependencies, works offline-aware ---- */
 var SB=(function(){
@@ -1725,9 +1725,10 @@ var SHARE_ICON='<span class="ioshare"><svg viewBox="0 0 24 24"><path d="M12 3.2v
 function installHelp(ios){
   var steps = ios
     ? '<ol class="steps">'
-      +'<li>اتأكد إنك فاتح اللينك من <b>سفارى</b>.</li>'
-      +'<li>دوس على زرار <b>المشاركة</b> '+SHARE_ICON+' (المربع اللي فوقه سهم) تحت في الشريط.</li>'
-      +'<li>انزل في القائمة واختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>'
+      +'<li><b>مش شايف زرار المشاركة؟</b> يبقى إنت مش فاتح اللينك فى سفارى، إنت جواه متصفح تطبيق تانى (واتساب، ماسنجر، فيسبوك، انستجرام). التطبيقات دى مفيهاش «إضافة إلى الشاشة الرئيسية» خالص.</li>'
+      +'<li>فى الحالة دى دوس على <b>⋯</b> أو <b>«فتح فى المتصفح»</b> فوق، واختار <b>سفارى</b>. لو مفيش، انسخ اللينك والصقه فى سفارى.</li>'
+      +'<li>فى سفارى: زرار <b>المشاركة</b> '+SHARE_ICON+' تحت فى نص الشريط (فى النسخ الجديدة بقى فوق، يمين أو شمال الشاشة). لو الشريط مستخبى، دوس على الشاشة مرة واحدة وهيظهر تانى.</li>'
+      +'<li>دوس المشاركة، وانزل فى القائمة، واختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>'
       +'<li>دوس <b>إضافة</b> فوق. الأيقونة هتنزل على الشاشة الرئيسية.</li>'
       +'</ol>'
     : '<ol class="steps">'
