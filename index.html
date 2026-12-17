@@ -518,7 +518,7 @@ td.num{text-align:right}
 <div class="modal" id="modal" hidden><div class="mbox" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 
-<script>window.__VERSION__="20261218-3";</script>
+<script>window.__VERSION__="20261218-4";</script>
 <script>
 /* ---- Supabase: auth + REST, no dependencies, works offline-aware ---- */
 var SB=(function(){
@@ -2220,7 +2220,7 @@ function setSync(txt,cls){
   el.hidden=false; el.textContent=txt; el.className='sync'+(cls?(' '+cls):'');
 }
 async function pull(){
-  var all=[], off=0, page, i;
+  var keep=STORE.pending(), all=[], off=0, page, i;
   for(;;){
     page=await SB.select('il_items','select=upc,dcs,dsc,sz,atr,price,qty,price0,qty0&order=upc.asc&limit=1000&offset='+off);
     if(!page||!page.length) break;
@@ -2229,7 +2229,15 @@ async function pull(){
     if(page.length<1000) break;
     off+=page.length;
   }
-  if(all.length){ STORE.setSnapshot(all); reload() }
+  if(all.length){
+    STORE.setSnapshot(all);
+    if(keep.length){
+      var qm=STORE.qtyMap(), pm=STORE.priceMap();
+      for(i=0;i<keep.length;i++){ qm[keep[i].upc]=keep[i].qty; pm[keep[i].upc]=keep[i].price }
+      STORE.saveQtyMap(qm); STORE.savePriceMap(pm);
+    }
+    reload();
+  }
   return all.length;
 }
 async function flush(){
@@ -2251,7 +2259,10 @@ async function flush(){
     return 0;
   }finally{ syncBusy=false }
 }
-function sync(){ flush(); }
+function sync(){
+  if(syncBusy){ setTimeout(sync,1200); return }
+  flush();
+}
 async function refreshAll(){
   if(!SB.isAuthed()) return;
   try{
