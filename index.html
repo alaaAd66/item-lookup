@@ -221,7 +221,14 @@ td.num{text-align:right}
 @media (max-width:900px){
   body{overflow:auto}
   .app{height:auto;min-height:100vh}
-  .top{flex:0 0 52px;padding:0 12px}
+  .top{flex:0 0 auto;height:auto;min-height:52px;padding:6px 10px;row-gap:6px;flex-wrap:wrap}
+  .top .brand{flex:1 1 auto;min-width:0}
+  .top .t1{font-size:14px;white-space:nowrap}
+  .top .t2{display:none}
+  .top .mark{width:30px;height:30px;font-size:11px}
+  .meta{flex:1 1 100%;justify-content:flex-end;flex-wrap:wrap;gap:6px}
+  .meta .tbtn{height:26px;padding:0 8px;font-size:11px}
+  .uchip{height:26px;padding:0 8px;font-size:10.5px}
   .search{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px 10px}
   .fld{grid-column:1 / -1;order:-1}
   .search .btn{width:100%;justify-content:center}
@@ -518,7 +525,7 @@ td.num{text-align:right}
 <div class="modal" id="modal" hidden><div class="mbox" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 
-<script>window.__VERSION__="20261218-7";</script>
+<script>window.__VERSION__="20261218-8";</script>
 <script>
 /* ---- Supabase: auth + REST, no dependencies, works offline-aware ---- */
 var SB=(function(){
