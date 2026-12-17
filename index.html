@@ -1,99 +1,2416 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
-<title>بحث الأصناف</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2b2f33">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>بحث الأصناف | Item Lookup</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="بحث الأصناف">
 <style>
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:#eceae5;background-image:radial-gradient(#d6d2c9 1px,transparent 1px);background-size:22px 22px;
- font-family:"Segoe UI",Tahoma,Arial,sans-serif;color:#2b2f33;display:flex;align-items:center;justify-content:center;padding:20px;-webkit-text-size-adjust:100%}
-.card{width:100%;max-width:380px;background:#f8f7f4;border:1px solid #ddd8ce;border-radius:16px;padding:26px 24px 20px;text-align:center;
- box-shadow:0 18px 40px rgba(43,47,51,.10)}
-.lock{width:46px;height:46px;border-radius:12px;background:#2b2f33;display:flex;align-items:center;justify-content:center;margin:0 auto 14px}
-.lock svg{width:22px;height:22px;fill:none;stroke:#f2efe9;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-h1{font-size:20px;margin:0 0 5px;font-weight:700}
-.sub{font-size:10px;letter-spacing:2.6px;color:#8b8681;margin-bottom:18px}
-.lead{font-size:13px;color:#5d6266;margin:0 0 16px;line-height:1.75}
-input[type=password]{width:100%;height:46px;border:1px solid #d8d3c9;border-radius:10px;background:#fff;padding:0 14px;font-size:16px;
- font-family:inherit;outline:none;text-align:left;color:#2b2f33}
-input[type=password]:focus{border-color:#2b2f33;box-shadow:0 0 0 3px rgba(43,47,51,.08)}
-.rem{display:flex;align-items:center;gap:8px;font-size:12px;color:#5d6266;margin:12px 2px 0;cursor:pointer;user-select:none}
-.rem input{width:15px;height:15px;accent-color:#2b2f33;margin:0}
-button{width:100%;height:48px;margin-top:16px;border:0;border-radius:10px;background:#2b2f33;color:#fff;font-size:15px;font-weight:600;
- font-family:inherit;cursor:pointer}
-button:disabled{opacity:.6;cursor:default}
-.err{min-height:18px;margin-top:10px;font-size:12.5px;color:#b3261e;line-height:1.6}
-.foot{margin-top:14px;font-size:10.5px;color:#9a958e;letter-spacing:.3px}
-.load{font-size:13px;color:#5d6266;text-align:center}
-.sp{width:26px;height:26px;border:3px solid #cfcabf;border-top-color:#2b2f33;border-radius:50%;animation:r .8s linear infinite;margin:0 auto 12px}
-@keyframes r{to{transform:rotate(360deg)}}
+html,body{height:100%}
+body{
+  margin:0;background:#eceae5;color:#23262a;overflow:hidden;
+  font-family:"Segoe UI","Noto Kufi Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif;
+  font-size:14px;-webkit-font-smoothing:antialiased;
+  cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cpath%20d='M4.5%201.8%20L4.5%2020.6%20L9.6%2015.6%20L13.1%2023.2%20L16.3%2021.8%20L12.9%2014.4%20L19.2%2014%20Z'%20fill='%2323262a'%20stroke='%23ffffff'%20stroke-width='2.1'%20stroke-linejoin='round'/%3E%3C/svg%3E") 4 2, default;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background-image:radial-gradient(circle at center,rgba(35,38,42,.062) 1px,transparent 1.35px);
+  background-size:26px 26px;
+}
+body::after{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(700px 430px at 100% 0%,rgba(43,47,51,.055),transparent 70%),
+    radial-gradient(760px 480px at 0% 100%,rgba(43,47,51,.05),transparent 72%);
+}
+::selection{background:#2b2f33;color:#fff}
+.app{position:relative;z-index:1;height:100vh;display:flex;flex-direction:column}
+.app[hidden]{display:none}
+button{font-family:inherit;cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Ccircle%20cx='13'%20cy='13'%20r='9.2'%20fill='none'%20stroke='%23ffffff'%20stroke-width='4'/%3E%3Ccircle%20cx='13'%20cy='13'%20r='7.6'%20fill='none'%20stroke='%2323262a'%20stroke-width='2.1'/%3E%3Ccircle%20cx='13'%20cy='13'%20r='2.1'%20fill='%2323262a'/%3E%3C/svg%3E") 13 13, pointer}
+input{font-family:inherit;cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cpath%20d='M9%204.5h8M9%2021.5h8M13%204.5v17'%20stroke='%23ffffff'%20stroke-width='4.2'%20fill='none'%20stroke-linecap='round'/%3E%3Cpath%20d='M9%204.5h8M9%2021.5h8M13%204.5v17'%20stroke='%2323262a'%20stroke-width='1.7'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E") 13 13, text}
+
+/* ---------- top bar ---------- */
+.top{
+  flex:0 0 56px;display:flex;align-items:center;justify-content:space-between;
+  padding:0 16px;background:#2b2f33;color:#f2f1ec;
+  box-shadow:0 2px 12px rgba(0,0,0,.20);
+}
+.brand{display:flex;align-items:center;gap:10px}
+.mark{
+  width:34px;height:34px;border-radius:9px;background:#f2f1ec;color:#23262a;
+  display:grid;place-items:center;font-weight:800;font-size:12px;letter-spacing:.6px;
+}
+.t1{font-size:16px;font-weight:700;line-height:1.15}
+.t2{font-size:9.5px;letter-spacing:2.4px;color:#aab0b7;margin-top:2px}
+.meta{display:flex;align-items:center;gap:10px}
+.chip{font-size:12px;background:#3a4046;color:#dfe2e6;padding:4px 10px;border-radius:999px}
+.chip b{font-weight:700;color:#fff}
+.ver{font-size:11px;color:#a3a9b0;letter-spacing:.6px;font-variant-numeric:tabular-nums}
+
+/* ---------- search strip ---------- */
+.search{flex:0 0 auto;display:flex;align-items:flex-end;gap:10px;padding:9px 16px 11px;position:relative;z-index:5}
+.fld{position:relative;flex:1;min-width:0}
+.lab{display:block;font-size:11px;color:#5f646a;margin-bottom:4px;letter-spacing:.2px}
+.lab i{font-style:normal;color:#8a9097;letter-spacing:1px;font-size:9.5px;margin-inline-start:4px}
+#q{
+  width:100%;height:44px;padding:0 12px;font-size:19px;letter-spacing:.4px;color:#23262a;
+  background:#fffdf9;border:1.5px solid #d7d3c8;border-radius:9px;outline:none;
+  font-variant-numeric:tabular-nums;
+}
+#q::placeholder{font-size:14px;letter-spacing:0;color:#9aa0a6}
+#q:focus{border-color:#2b2f33;box-shadow:0 0 0 3px rgba(43,47,51,.13)}
+.btn{
+  height:44px;padding:0 16px;border-radius:9px;border:1.5px solid #d7d3c8;background:#f8f7f3;
+  color:#23262a;font-size:13.5px;font-weight:600;display:inline-flex;align-items:center;gap:7px;
+  transition:background .12s,border-color .12s;
+}
+.btn:hover{background:#f1efe8;border-color:#c3bfb2}
+.btn.dark{background:#2b2f33;border-color:#2b2f33;color:#f2f1ec}
+.btn.dark:hover{background:#3a4046;border-color:#3a4046}
+.btn.on{background:#1f7a4d;border-color:#1f7a4d;color:#fff}
+.btn svg{width:17px;height:17px;flex:0 0 auto}
+.hint{font-size:11px;color:#7b8188;align-self:center;white-space:nowrap;padding-bottom:2px}
+
+/* ---------- results dropdown ---------- */
+.results{
+  position:absolute;top:calc(100% + 6px);left:0;right:0;z-index:20;
+  background:#f8f7f3;border:1px solid #d7d3c8;border-radius:11px;overflow:auto;max-height:352px;
+  box-shadow:0 18px 44px rgba(20,22,25,.20);
+}
+.results[hidden]{display:none}
+.res-h{
+  position:sticky;top:0;background:#2b2f33;color:#f2f1ec;font-size:11.5px;font-weight:600;
+  padding:7px 12px;display:flex;justify-content:space-between;align-items:center;z-index:1;
+}
+.res-h span{color:#b9bec4;font-weight:400;font-size:11px}
+.res-cols{position:sticky;top:30px;z-index:1;display:grid;grid-template-columns:minmax(0,1.5fr) 96px 74px 132px 86px;gap:10px;
+  padding:5px 12px;background:#f1efe8;border-bottom:1px solid #ddd8cc;font-size:10px;color:#6c7278;text-align:right}
+.res{display:grid;grid-template-columns:minmax(0,1.5fr) 96px 74px 132px 86px;gap:10px;align-items:center;
+  padding:7px 12px;border-bottom:1px solid #e6e2d8;font-size:12.5px;text-align:right}
+.res:last-child{border-bottom:0}
+.res:hover,.res.act{background:#eceae2}
+.res .d{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.res .m{color:#5f646a}
+.res .n{font-variant-numeric:tabular-nums;color:#3a4046;text-align:right}
+.res .empty{padding:14px 12px;color:#7b8188;font-size:12.5px}
+
+/* ---------- main grid ---------- */
+.grid{flex:1;min-height:0;display:grid;grid-template-columns:344px minmax(0,1fr);gap:12px;padding:0 16px 14px}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
+.card,.panel{
+  background:#f8f7f3;border:1px solid #d7d3c8;border-radius:11px;min-height:0;
+  box-shadow:0 1px 2px rgba(35,38,42,.05),0 8px 20px rgba(35,38,42,.045);
+  display:flex;flex-direction:column;overflow:hidden;
+}
+.ph{flex:0 0 auto;background:#2b2f33;color:#f2f1ec;padding:8px 12px;
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  font-size:12.5px;font-weight:600;border-bottom:1px solid #1f2226}
+.ph .lat{font-size:9.5px;letter-spacing:1.3px;color:#a9afb6;font-weight:400;margin-inline-start:6px}
+.ph .cnt{font-size:11px;color:#c3c8ce;font-weight:400;font-variant-numeric:tabular-nums}
+
+/* ---------- camera ---------- */
+.camcard{display:none;flex:0 0 auto}
+.camcard.on{display:flex}
+.camin{padding:10px;display:flex;flex-direction:column;gap:8px}
+.camview{position:relative;width:100%;height:172px;background:#1b1e21;border-radius:9px;overflow:hidden;border:1px solid #2b2f33}
+.camview video{width:100%;height:100%;object-fit:cover;display:block}
+.camview .reticle{position:absolute;inset:14% 8%;border-radius:8px;box-shadow:0 0 0 2px rgba(255,255,255,.55) inset;pointer-events:none}
+.camview .scanline{position:absolute;left:8%;right:8%;height:2px;background:rgba(255,255,255,.85);
+  box-shadow:0 0 12px 2px rgba(255,255,255,.5);animation:scan 1.9s ease-in-out infinite;pointer-events:none}
+@keyframes scan{0%{top:16%}50%{top:82%}100%{top:16%}}
+.camview .flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.camview .flash.go{animation:flash .42s ease-out}
+@keyframes flash{0%{opacity:.92}100%{opacity:0}}
+.camview .cammsg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:14px;font-size:12px;line-height:1.6;color:#e7e4dc;background:#1b1e21}
+.camview .cammsg.err{color:#ffd7d3}
+.camrow{display:flex;align-items:center;gap:8px}
+.camrow .st{font-size:11px;color:#5f646a;flex:1}
+.camrow .dot{width:7px;height:7px;border-radius:50%;background:#1f7a4d;display:inline-block;margin-inline-end:5px;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+
+body.camon .camview{height:142px}
+body.camon .cardbody{gap:5px;padding:8px 10px 6px}
+body.camon .kv{padding:4px 0;font-size:12px}
+body.camon .tile{padding:6px 9px 7px}
+body.camon .tile .tv{font-size:19px}
+body.camon .legend{display:none}
+body.camon .desc{font-size:15px}
+
+/* ---------- item card ---------- */
+.cardbody{flex:1;min-height:0;overflow:auto;padding:10px 12px 11px;display:flex;flex-direction:column;gap:8px}
+.desc{font-size:15.5px;font-weight:700;line-height:1.35;word-break:break-word;min-height:21px}
+.kv{display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:5px 0;border-bottom:1px dashed #e0dcd2;font-size:12.5px}
+.kv:last-of-type{border-bottom:0}
+.kv .k{color:#5f646a;white-space:nowrap}
+.kv .k i{font-style:normal;color:#8a9097;font-size:9.5px;letter-spacing:.8px;margin-inline-start:4px}
+.kv .v{font-weight:700;font-variant-numeric:tabular-nums;text-align:end;word-break:break-word}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:1px}
+.tile{background:#f1efe8;border:1px solid #e0dcd2;border-radius:9px;padding:7px 10px 8px}
+.tile .tl{font-size:10px;color:#5f646a;letter-spacing:.2px;white-space:nowrap}
+.tile .tl i{font-style:normal;color:#8a9097;font-size:9px;letter-spacing:.8px;margin-inline-start:3px}
+.tile .tv{font-size:21px;font-weight:800;line-height:1.1;margin-top:3px;font-variant-numeric:tabular-nums}
+.tile .tv small{font-size:10.5px;font-weight:600;color:#7b8188;margin-inline-start:3px}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+.pill .pd{width:8px;height:8px;border-radius:50%}
+.pill.ok{background:#e4efe8;color:#1a6641}.pill.ok .pd{background:#1f7a4d}
+.pill.low{background:#f6ece0;color:#8a4f00}.pill.low .pd{background:#a15c00}
+.pill.out{background:#f7e4e2;color:#93201a}.pill.out .pd{background:#b3261e}
+.pill.none{background:#eeece5;color:#7b8188}.pill.none .pd{background:#a8aeb5}
+.recent{margin-top:auto;border-top:1px solid #e6e2d8;padding-top:7px}
+.recent .rh{font-size:10px;color:#5f646a;margin-bottom:4px}
+.recent .rh i{font-style:normal;color:#8a9097;letter-spacing:.9px;font-size:8.5px;margin-inline-start:4px}
+.rlist{display:flex;flex-direction:column;gap:2px}
+.ri{display:grid;grid-template-columns:auto 1fr auto;gap:7px;align-items:center;
+  padding:3px 6px;border-radius:6px;font-size:11px;cursor:pointer}
+.ri:hover{background:#eceae2}
+.ri .ru{font-variant-numeric:tabular-nums;color:#3a4046;letter-spacing:.3px}
+.ri .rm{color:#5f646a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.legend{margin-top:0;padding-top:8px;border-top:1px solid #e6e2d8;display:flex;flex-wrap:wrap;gap:10px;font-size:10.5px;color:#5f646a}
+.legend span{display:inline-flex;align-items:center;gap:5px}
+.legend .pd{width:7px;height:7px;border-radius:50%}
+.legend .g{background:#1f7a4d}.legend .y{background:#a15c00}.legend .r{background:#b3261e}
+
+/* ---------- table ---------- */
+.twrap{flex:1;min-height:0;overflow:auto}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12.5px}
+thead th{
+  position:sticky;top:0;z-index:2;background:#2b2f33;color:#f2f1ec;text-align:right;
+  font-weight:600;font-size:11px;letter-spacing:.2px;padding:7px 10px;white-space:nowrap;
+  border-bottom:1px solid #1f2226;
+}
+thead th .lat{display:block;font-size:8.5px;letter-spacing:1px;color:#a9afb6;font-weight:400;margin-top:1px}
+tbody td{padding:5px 10px;border-bottom:1px solid #e9e5db;white-space:nowrap;font-variant-numeric:tabular-nums}
+tbody tr:nth-child(even){background:rgba(43,47,51,.026)}
+tbody tr.sel{background:#e4e0d4;font-weight:700}
+tbody tr.sel td{color:#1b1e21}
+tbody tr.sel td:first-child{box-shadow:inset -3px 0 0 #2b2f33}
+tbody tr:hover{background:#eceae2}
+tbody tr.blank td{color:#9aa0a6;text-align:center;padding:26px 10px;font-size:12.5px}
+td.num{text-align:right}
+.panel-f{flex:0 0 auto;padding:6px 12px;border-top:1px solid #e6e2d8;font-size:11px;color:#5f646a;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;background:#f4f2ec;min-height:29px}
+.panel-f b{color:#23262a}
+.panel-f button{background:none;border:0;color:#23262a;font-size:11px;font-weight:700;text-decoration:underline;padding:0}
+.nf{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;gap:8px;padding:20px;text-align:center}
+.nf .big{font-size:15px;font-weight:800;color:#93201a}
+.nf .code{font-size:15px;font-variant-numeric:tabular-nums;letter-spacing:1px;background:#f1efe8;
+  border:1px solid #e0dcd2;border-radius:8px;padding:5px 12px;direction:ltr}
+.nf .sub{font-size:11.5px;color:#6c7278;max-width:300px;line-height:1.6}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%) translateY(14px);
+  background:#2b2f33;color:#f2f1ec;font-size:12px;padding:9px 16px;border-radius:9px;opacity:0;
+  transition:opacity .18s,transform .18s;pointer-events:none;z-index:40}
+.toast.go{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-height:700px){
+  .camview{height:150px}
+  .desc{font-size:14.5px}
+  .tile .tv{font-size:19px}
+}
+
+/* ---------- phone / narrow ---------- */
+@media (max-width:900px){
+  body{overflow:auto}
+  .app{height:auto;min-height:100vh}
+  .top{flex:0 0 52px;padding:0 12px}
+  .search{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px 12px 10px}
+  .fld{grid-column:1 / -1;order:-1}
+  .search .btn{width:100%;justify-content:center}
+  thead th .lat{display:none}
+  table{font-size:11px}
+  thead th,tbody td{padding:5px 6px}
+  tbody td .pill{padding:2px 7px;font-size:10px}
+  .panel-f{font-size:10px;flex-wrap:wrap;gap:4px}
+  .desc{font-size:15px}
+  .grid{display:flex;flex-direction:column;gap:10px;padding:0 12px 16px}
+  .col{order:1;gap:10px}
+  .panel{order:2;min-height:0}
+  .twrap{max-height:70vh}
+  .card,.panel{flex:0 0 auto}
+  .cardbody{overflow:visible}
+  .results{position:static;margin-top:6px;max-height:52vh}
+  .res{grid-template-columns:minmax(0,1fr) 70px 58px 104px;font-size:12px}
+  .res-cols{grid-template-columns:minmax(0,1fr) 70px 58px 104px}
+  .res-cols div:last-child{display:none}
+  .res .n:last-child{display:none}
+  .hint{display:none}
+}
+
+/* ---------- auth screens ---------- */
+.auth{position:fixed;inset:0;z-index:30;display:flex;align-items:center;justify-content:center;padding:18px;overflow:auto;
+  background:#eceae5 radial-gradient(circle at center,rgba(35,38,42,.062) 1px,transparent 1.35px) 0 0/26px 26px}
+.auth[hidden]{display:none}
+.authcard{width:360px;max-width:100%;background:#f8f7f3;border:1px solid #d7d3c8;border-radius:14px;
+  padding:22px 22px 18px;box-shadow:0 2px 4px rgba(35,38,42,.06),0 22px 50px rgba(35,38,42,.13)}
+.amark{width:44px;height:44px;border-radius:11px;background:#2b2f33;color:#f2f1ec;display:grid;place-items:center;
+  font-weight:800;font-size:14px;letter-spacing:.6px;margin-bottom:12px}
+.atitle{font-size:20px;font-weight:800}
+.asub{font-size:12px;color:#5f646a;margin-top:3px;margin-bottom:14px;line-height:1.6}
+.fl{display:block;font-size:11px;color:#5f646a;margin:9px 0 4px}
+.fi{width:100%;height:40px;padding:0 11px;font-size:14px;font-family:inherit;color:#23262a;background:#fffdf9;
+  border:1.5px solid #d7d3c8;border-radius:8px;outline:none;cursor:url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='26'%20height='26'%20viewBox='0%200%2026%2026'%3E%3Cpath%20d='M9%204.5h8M9%2021.5h8M13%204.5v17'%20stroke='%23ffffff'%20stroke-width='4.2'%20fill='none'%20stroke-linecap='round'/%3E%3Cpath%20d='M9%204.5h8M9%2021.5h8M13%204.5v17'%20stroke='%2323262a'%20stroke-width='1.7'%20fill='none'%20stroke-linecap='round'/%3E%3C/svg%3E") 13 13, text}
+.fi:focus{border-color:#2b2f33;box-shadow:0 0 0 3px rgba(43,47,51,.12)}
+.aerr{min-height:17px;font-size:11.5px;color:#b3261e;margin-top:8px}
+.abtn{width:100%;height:42px;margin-top:6px;border:0;border-radius:9px;background:#2b2f33;color:#f2f1ec;
+  font-size:14px;font-weight:700;font-family:inherit;cursor:pointer}
+.abtn:hover{background:#3a4046}
+.afoot{margin-top:12px;font-size:10.5px;color:#8a9097;text-align:center}
+
+/* ---------- header buttons + user chip ---------- */
+.tbtn{height:30px;padding:0 11px;border-radius:7px;border:1px solid #4a5057;background:#343a40;color:#e6e8ea;
+  font-size:12px;font-family:inherit;cursor:pointer;white-space:nowrap}
+.tbtn:hover{background:#40474e;border-color:#5b636b}
+.tbtn.ghost{background:transparent}
+.uchip{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 10px;border-radius:999px;
+  background:#3a4046;color:#eef0f2;font-size:11.5px;cursor:pointer;border:1px solid #4a5057}
+.uchip b{font-weight:700;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.uchip i{font-style:normal;font-size:10px;padding:1px 6px;border-radius:999px;background:#4d545c;color:#cfd4d9}
+.uchip.ad i{background:#1f7a4d;color:#eaf5ee}
+.uchip.em i{background:#4d545c;color:#d3d8dd}
+
+/* ---------- modal ---------- */
+.modal{position:fixed;inset:0;z-index:50;background:rgba(20,22,25,.46);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{width:620px;max-width:100%;max-height:88vh;background:#f8f7f3;border-radius:13px;overflow:hidden;
+  display:flex;flex-direction:column;box-shadow:0 24px 60px rgba(15,17,20,.34)}
+.mbox.wide{width:960px}
+.mh{flex:0 0 auto;background:#2b2f33;color:#f2f1ec;padding:11px 14px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.mt{font-size:14.5px;font-weight:700}
+.ms{font-size:9.5px;letter-spacing:1.3px;color:#a9afb6;margin-top:3px}
+.mx{background:none;border:0;color:#c7ccd2;font-size:22px;line-height:1;cursor:pointer;padding:0 2px;font-family:inherit}
+.mx:hover{color:#fff}
+.mbody{flex:1;min-height:0;overflow:auto;padding:14px}
+.mfoot{flex:0 0 auto;padding:10px 14px;border-top:1px solid #e0dcd2;background:#f1efe8;display:flex;gap:9px;justify-content:flex-start}
+.mfoot .btn{height:36px;padding:0 15px;font-size:13px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.note{font-size:11.5px;color:#5f646a;line-height:1.75;background:#f1efe8;border:1px solid #e3dfd4;
+  border-radius:8px;padding:8px 11px;margin:10px 0}
+.note b{color:#23262a}
+
+/* ---------- import ---------- */
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  border:1.6px dashed #c9c4b6;border-radius:11px;padding:26px 16px;background:#fbfaf6;cursor:pointer;margin:12px 0 6px}
+.drop:hover{border-color:#2b2f33;background:#f5f3ec}
+.drop .di{font-size:22px}
+.drop .dt{font-size:13.5px;font-weight:700}
+.drop .ds{font-size:11px;color:#7b8188}
+.impmsg{min-height:16px;font-size:12px;color:#5f646a;margin-top:6px;text-align:center}
+.impmsg.err{color:#b3261e}
+.fname{font-size:11.5px;color:#5f646a;direction:ltr;text-align:right;margin-bottom:9px;word-break:break-all}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:11px}
+.stats.small{grid-template-columns:repeat(3,1fr);max-width:420px}
+.st{background:#f1efe8;border:1px solid #e3dfd4;border-radius:9px;padding:8px 10px;text-align:center}
+.st b{display:block;font-size:19px;font-weight:800;line-height:1.1}
+.st span{font-size:10.5px;color:#5f646a}
+.st.ch b{color:#1f7a4d}.st.un b{color:#5f646a}.st.nm b{color:#a15c00}.st.iv b{color:#b3261e}
+.ptable{border:1px solid #ddd8cc;border-radius:9px;overflow:auto;max-height:300px}
+.ptable table{font-size:12px}
+.ptable thead th{background:#2b2f33;color:#f2f1ec;padding:6px 9px;font-size:10.5px}
+.ptable tbody td{padding:4px 9px;border-bottom:1px solid #e9e5db;white-space:nowrap}
+.ptable tbody td.new{font-weight:800}
+.ptable td.up{color:#1f7a4d;font-weight:700}
+.ptable td.down{color:#b3261e;font-weight:700}
+.ptable tr.blank td{text-align:center;color:#7b8188;padding:22px}
+.sub2{font-size:11.5px;color:#5f646a;margin:11px 0 5px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tag{font-size:10.5px;background:#f6ece0;color:#8a4f00;border:1px solid #ecdfcd;border-radius:6px;padding:2px 7px;direction:ltr}
+.tag.bad{background:#f7e4e2;color:#93201a;border-color:#eccfcc}
+.tag.more{background:#eeece5;color:#5f646a}
+.done{display:flex;align-items:baseline;gap:10px;margin-bottom:10px}
+.dnum{font-size:40px;font-weight:800;color:#1f7a4d;line-height:1}
+.dtxt{font-size:13px;color:#3a4046}
+
+/* ---------- users ---------- */
+.utable{border:1px solid #ddd8cc;border-radius:9px;overflow:auto;max-height:270px}
+.utable table{font-size:12.5px;table-layout:fixed;width:100%}
+.utable th:nth-child(1){width:20%}
+.utable th:nth-child(2){width:17%}
+.utable th:nth-child(3){width:13%}
+.utable th:nth-child(4){width:11%}
+.utable th:nth-child(5){width:39%}
+.utable thead th{background:#2b2f33;color:#f2f1ec;padding:7px 9px;font-size:10.5px}
+.utable tbody td{padding:6px 9px;border-bottom:1px solid #e9e5db;white-space:nowrap}
+.role{font-size:10.5px;padding:2px 8px;border-radius:999px}
+.role.ad{background:#e4efe8;color:#1a6641}
+.role.em{background:#eeece5;color:#5f646a}
+.on{color:#1f7a4d;font-size:11px}
+.off{color:#b3261e;font-size:11px}
+.acts{display:flex;flex-wrap:wrap;gap:2px 10px;justify-content:flex-start}
+.utable td.acts{white-space:normal;min-width:0}
+.acts .lnk{flex:0 0 auto;white-space:nowrap}
+.lnk{background:#eeece5;border:1px solid #e0dcd2;color:#3a4046;font-size:10.5px;cursor:pointer;font-family:inherit;
+  padding:2px 8px;border-radius:6px;line-height:1.6;text-decoration:none}
+.lnk:hover{background:#e6e3d9;color:#000;border-color:#cfcabb}
+.lnk.del{color:#93201a;background:#f7e4e2;border-color:#eccfcc}
+.lnk.del:hover{background:#f2d6d3;color:#7d1a15}
+.me{font-size:10.5px;color:#8a9097}
+.addform{margin-top:12px;border-top:1px solid #e6e2d8;padding-top:11px}
+.afh{font-size:12px;font-weight:700;margin-bottom:7px}
+.afg{display:grid;grid-template-columns:1.1fr 1fr 1fr auto auto;gap:7px}
+.afg.col{grid-template-columns:1fr;max-width:340px}
+.afg input,.afg select{height:36px;padding:0 9px;font-size:12.5px;font-family:inherit;border:1.5px solid #d7d3c8;
+  border-radius:8px;background:#fffdf9;outline:none;color:#23262a;min-width:0}
+.afg input:focus,.afg select:focus{border-color:#2b2f33}
+.afg .btn{height:36px}
+.aferr{font-size:11.5px;color:#b3261e;min-height:16px;margin-top:6px}
+@media (max-width:900px){
+  .afg{grid-template-columns:1fr}
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .mbox,.mbox.wide{width:100%}
+  .meta{gap:6px}
+  .chip,.ver{display:none}
+}
+
+/* tap-to-focus ring on the camera preview */
+.focusring{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;
+ border:2px solid rgba(255,255,255,.9);box-shadow:0 0 0 2px rgba(43,47,51,.35);pointer-events:none;
+ animation:fring .75s ease-out forwards}
+@keyframes fring{0%{transform:scale(1.35);opacity:0}25%{opacity:1}100%{transform:scale(.85);opacity:0}}
+
+/* ---------- admin data sheet ---------- */
+.dbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:8px}
+.dbar input{flex:1;min-width:150px;height:38px;border:1px solid #d8d3c9;border-radius:8px;padding:0 11px;
+ font-family:inherit;font-size:13px;background:#fff;outline:none;color:#23262a}
+.dbar input:focus{border-color:#2b2f33;box-shadow:0 0 0 3px rgba(43,47,51,.08)}
+.dbar select{height:38px;border:1px solid #d8d3c9;border-radius:8px;padding:0 9px;font-family:inherit;
+ font-size:12.5px;background:#fff;color:#23262a}
+.dcount{font-size:11.5px;color:#6b6f73;margin:0 2px 8px}
+.dtable{border:1px solid #ddd8ce;border-radius:10px;overflow:auto;max-height:46vh;background:#fffdfa}
+.dtable table{width:100%;border-collapse:collapse;font-size:12.5px}
+.dtable th{position:sticky;top:0;z-index:2;background:#2b2f33;color:#e9e6e0;font-size:10px;letter-spacing:.7px;
+ padding:7px 8px;text-align:right;white-space:nowrap;font-weight:600}
+.dtable td{padding:6px 8px;border-bottom:1px solid #ece8e0;white-space:nowrap;color:#2b2f33}
+.dtable tr.chg td{background:#fff7e3}
+.dtable td.upc{font-weight:700;letter-spacing:.2px}
+.dtable td.dsc{white-space:normal;min-width:170px}
+.dtable td.num{text-align:left;font-variant-numeric:tabular-nums}
+.dtable td.ed{cursor:text}
+.dtable td.ed:hover{background:#efece4;box-shadow:inset 0 0 0 1px #d8d3c9}
+.chgb{font-style:normal;font-size:9px;background:#c8811a;color:#fff;border-radius:5px;padding:1px 5px;margin-inline-start:6px;vertical-align:1px}
+.dinp{width:76px;font-family:inherit;font-size:12.5px;padding:2px 5px;border:1px solid #2b2f33;border-radius:6px;text-align:left;background:#fff}
+.dpager{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:10px;font-size:12.5px;color:#4b5054}
+.dpager button{height:34px;padding:0 14px;border-radius:8px;border:1px solid #d8d3c9;background:#fff;
+ font-family:inherit;font-size:12.5px;color:#23262a;cursor:pointer}
+.dpager button:disabled{opacity:.4;cursor:default}
+
+/* ---------- install on phone ---------- */
+.search #btnInstall{grid-column:1 / -1;order:0;width:100%;justify-content:center;height:40px;font-size:13px}
+.steps{margin:0;padding-inline-start:20px;font-size:13px;line-height:2.05;color:#2b2f33}
+.steps li{margin:0 0 3px}
+.steps b{font-weight:800}
+.ioshare{display:inline-block;vertical-align:-3px;width:15px;height:19px;margin:0 1px}
+.ioshare svg{width:100%;height:100%;fill:none;stroke:#2b2f33;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- sync chip ---------- */
+.sync{font-size:11px;padding:4px 10px;border-radius:999px;background:#3a4046;color:#dfe2e6;white-space:nowrap;border:1px solid #4a5057}
+.sync.ok{background:#1f7a4d;border-color:#1f7a4d;color:#eaf5ee}
+.sync.wait{background:#7a5a12;border-color:#7a5a12;color:#fdf3dc}
+.sync.err{background:#8c2c22;border-color:#8c2c22;color:#fdecea}
+@media (max-width:900px){ .sync{display:none} }
+
 </style>
 </head>
 <body>
-<div class="card" id="gate">
-  <div class="lock"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2.5"></rect><path d="M8 10V7a4 4 0 0 1 8 0v3"></path></svg></div>
-  <h1>بحث الأصناف</h1>
-  <div class="sub">ITEM LOOKUP</div>
-  <p class="lead">البرنامج محمى بكلمة سر.<br>اكتبها عشان يفتح.</p>
-  <input id="pw" type="password" dir="ltr" autocomplete="current-password" placeholder="كلمة السر" aria-label="كلمة السر">
-  <label class="rem"><input id="rem" type="checkbox" checked> افتكرنى على الجهاز دا</label>
-  <button id="go">فتح البرنامج</button>
-  <div class="err" id="err"></div>
-  <div class="foot">مشفّر <span dir="ltr">AES-256</span> · البرنامج شغال من المتصفح بس</div>
+
+<!-- ============ login ============ -->
+<section class="auth" id="login" hidden>
+  <div class="authcard">
+    <div class="amark">IL</div>
+    <div class="atitle">بحث الأصناف</div>
+    <div class="asub">سجّل دخولك عشان تبدأ</div>
+    <label class="fl">اسم الدخول</label>
+    <input id="lgUser" class="fi" dir="ltr" autocomplete="username">
+    <label class="fl">كلمة السر</label>
+    <input id="lgPass" class="fi" type="password" dir="ltr" autocomplete="current-password">
+    <div class="aerr" id="lgErr"></div>
+    <button class="abtn" id="lgBtn">دخول</button>
+    <div class="afoot">الحساب بيعمله المدير · <span id="lgVer" dir="ltr"></span></div>
+  </div>
+</section>
+
+<!-- ============ app ============ -->
+<div class="app" id="appShell" hidden>
+  <header class="top">
+    <div class="brand">
+      <div class="mark">IL</div>
+      <div>
+        <div class="t1">بحث الأصناف</div>
+        <div class="t2">ITEM LOOKUP</div>
+      </div>
+    </div>
+    <div class="meta">
+      <span class="sync" id="syncChip" hidden></span>
+      <button class="tbtn" id="btnInstall" hidden>تثبيت على الموبايل</button>
+      <button class="tbtn" id="btnImport" hidden>استيراد</button>
+      <button class="tbtn" id="btnExport" hidden>تصدير</button>
+      <button class="tbtn" id="btnData" hidden>البيانات</button>
+      <button class="tbtn" id="btnUsers" hidden>المستخدمين</button>
+      <span class="uchip" id="uChip"><b></b><i></i></span>
+      <button class="tbtn ghost" id="btnLogout">خروج</button>
+      <span class="chip"><b id="itemCount">0</b> صنف</span>
+      <span class="ver" id="verText" dir="ltr"></span>
+    </div>
+  </header>
+
+  <section class="search">
+    <button class="btn dark" id="camBtn"></button>
+    <div class="fld">
+      <label class="lab" for="q">UPC / الباركود <i>BARCODE</i></label>
+      <input id="q" dir="auto" autocomplete="off" autocorrect="off" spellcheck="false"
+             placeholder="امسح الباركود، أو اكتب جزء من الوصف…">
+      <div class="results" id="results" hidden></div>
+    </div>
+    <button class="btn" id="clearBtn">مسح</button>
+  </section>
+
+  <main class="grid">
+    <div class="col">
+      <section class="card camcard" id="cam">
+        <div class="ph"><div>الكاميرا<span class="lat">CAMERA</span></div><div class="cnt" id="camState"></div></div>
+        <div class="camin">
+          <div class="camview">
+            <video id="camVideo" playsinline muted autoplay></video>
+            <div class="reticle"></div>
+            <div class="scanline"></div>
+            <div class="flash" id="camFlash"></div>
+            <div class="cammsg" id="camMsg">بنفتح الكاميرا…</div>
+          </div>
+        </div>
+      </section>
+      <section class="card" style="flex:1 1 auto">
+        <div class="ph"><div>بيانات الصنف<span class="lat">ITEM DETAILS</span></div></div>
+        <div class="cardbody" id="cardBody"></div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="ph">
+        <div>نفس الموديل — باقى المقاسات والألوان<span class="lat">OTHER SIZES &amp; COLOURS</span></div>
+        <div class="cnt" id="modelCnt"></div>
+      </div>
+      <div class="twrap">
+        <table>
+          <thead><tr>
+            <th>UPC</th>
+            <th>اللون<span class="lat">COLOR</span></th>
+            <th>المقاس<span class="lat">SIZE</span></th>
+            <th>السعر<span class="lat">PRICE</span></th>
+            <th>المخزون<span class="lat">STOCK</span></th>
+            <th>الحالة<span class="lat">STATUS</span></th>
+          </tr></thead>
+          <tbody id="tb"></tbody>
+        </table>
+      </div>
+      <div class="panel-f" id="note"></div>
+    </section>
+  </main>
 </div>
-<div class="load" id="load" hidden><div class="sp"></div>بيفتح…</div>
+
+<div class="modal" id="modal" hidden><div class="mbox" id="modalBox"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>window.__VERSION__="20261218-1";</script>
+<script>
+/* ---- Supabase: auth + REST, no dependencies, works offline-aware ---- */
+var SB=(function(){
+'use strict';
+var URL='https://qmnoycjbnthavwcemrbo.supabase.co', KEY='sb_publishable_JaQuQwSjt7Ek-5xwd_tIOw_DjtbBn1Z';
+var K='il.sess.v2', sess=null;
+function now(){ return Math.floor(Date.now()/1000) }
+function load(){
+  try{ var v=localStorage.getItem(K); sess=v?JSON.parse(v):null }catch(e){ sess=null }
+  return sess;
+}
+function save(s){
+  sess=s;
+  try{ if(s) localStorage.setItem(K,JSON.stringify(s)); else localStorage.removeItem(K) }catch(e){}
+}
+function normUser(un){ return String(un||'').trim().toLowerCase().replace(/\s+/g,'') }
+function validUser(un){ return /^[a-z0-9][a-z0-9._-]{2,31}$/.test(normUser(un)) }
+function email(un){ return normUser(un)+'@itemlookup.local' }
+function headers(auth){
+  var h={'apikey':KEY,'Content-Type':'application/json','Accept':'application/json'};
+  if(auth!==false) h['Authorization']='Bearer '+((sess&&sess.access_token)||KEY);
+  return h;
+}
+function q(s){ return encodeURIComponent(s) }
+function netErr(e){ var x=new Error('net'); x.net=true; return x }
+async function call(path,opts){
+  opts=opts||{};
+  var r;
+  try{
+    r=await fetch(URL+path,{
+      method:opts.method||'GET',
+      headers:Object.assign(headers(opts.auth),opts.headers||{}),
+      body:opts.body===undefined?undefined:JSON.stringify(opts.body),
+      cache:'no-store'
+    });
+  }catch(e){ throw netErr(e) }
+  var txt='',data=null;
+  try{ txt=await r.text() }catch(e){}
+  if(txt){ try{ data=JSON.parse(txt) }catch(e){ data=txt } }
+  if(!r.ok){
+    var msg=(data&&(data.message||data.error_description||data.error||data.msg||data.hint))||('HTTP '+r.status);
+    var err=new Error(msg); err.status=r.status; err.data=data; throw err;
+  }
+  return data;
+}
+async function login(username,password){
+  if(!validUser(username)) throw new Error('bad_user');
+  var d=await call('/auth/v1/token?grant_type=password',{method:'POST',auth:false,
+    body:{email:email(username),password:password}});
+  if(!d||!d.access_token) throw new Error('no_token');
+  save({access_token:d.access_token,refresh_token:d.refresh_token,
+    expires_at:now()+(d.expires_in||3600),user:d.user||null});
+  return sess;
+}
+async function refresh(){
+  if(!sess||!sess.refresh_token) throw new Error('no_session');
+  var d=await call('/auth/v1/token?grant_type=refresh_token',{method:'POST',auth:false,
+    body:{refresh_token:sess.refresh_token}});
+  if(!d||!d.access_token) throw new Error('no_token');
+  save({access_token:d.access_token,refresh_token:d.refresh_token||sess.refresh_token,
+    expires_at:now()+(d.expires_in||3600),user:(d.user||sess.user)});
+  return sess;
+}
+function logout(){ save(null) }
+function session(){ return sess }
+function user(){ return sess&&sess.user }
+function isAuthed(){ return !!(sess&&sess.access_token&&sess.user) }
+async function ready(){
+  if(!isAuthed()) return false;
+  if(now()<(sess.expires_at||0)-90) return true;
+  try{ await refresh(); return true }
+  catch(e){
+    if(e.net) throw e;
+    if(e.status===400||e.status===401||e.status===403){ save(null); return false }
+    throw e;
+  }
+}
+async function profile(){
+  if(!isAuthed()) return null;
+  var d=await call('/rest/v1/il_profiles?select=username,name,role,active&id=eq.'+q(sess.user.id));
+  return (d&&d[0])||null;
+}
+async function rpc(fn,args){ return call('/rest/v1/rpc/'+fn,{method:'POST',body:args||{}}) }
+async function select(table,query){ return call('/rest/v1/'+table+(query?('?'+query):'')) }
+async function patch(table,query,body){
+  return call('/rest/v1/'+table+(query?('?'+query):''),{method:'PATCH',body:body,
+    headers:{'Prefer':'return=minimal'}});
+}
+async function insert(table,body){
+  return call('/rest/v1/'+table,{method:'POST',body:body,headers:{'Prefer':'return=minimal'}});
+}
+async function upsert(table,body){
+  return call('/rest/v1/'+table,{method:'POST',body:body,
+    headers:{'Prefer':'resolution=merge-duplicates,return=minimal'}});
+}
+function setConfig(u,k){ URL=u; KEY=k }
+load();
+return {login:login,logout:logout,session:session,user:user,isAuthed:isAuthed,ready:ready,
+  profile:profile,rpc:rpc,select:select,patch:patch,insert:insert,upsert:upsert,
+  email:email,validUser:validUser,normUser:normUser,setConfig:setConfig,
+  url:function(){return URL}};
+})();
+
+</script>
+<script>
+var CAM_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.2-1.8h6l1.2 1.8h1.8A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5z"/><circle cx="12" cy="12.4" r="3.3"/></svg>';
+document.getElementById('camBtn').innerHTML=CAM_ICON+'بحث بالكاميرا';
+</script>
+<script>
+/* ---- embedded EAN-13 / UPC-A decoder (no network, no dependency) ---- */
+var BC = (function(){
+  var L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"];
+  var G=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"];
+  var R=["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"];
+  var P=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+
+  function widths(pat){var w=[],c=pat[0],n=1;for(var i=1;i<pat.length;i++){if(pat[i]===c)n++;else{w.push(n);c=pat[i];n=1;}}w.push(n);return w;}
+  var WL=[],WG=[],WR=[];
+  for(var i=0;i<10;i++){WL.push(widths(L[i]));WG.push(widths(G[i]));WR.push(widths(R[i]));}
+
+  function runsOf(bits){
+    var out=[],cur=bits[0],len=1;
+    for(var i=1;i<bits.length;i++){ if(bits[i]===cur) len++; else { out.push([cur,len]); cur=bits[i]; len=1; } }
+    out.push([cur,len]);
+    return out;
+  }
+  function errOf(seg,w){
+    var t=0,k; for(k=0;k<4;k++) t+=seg[k][1];
+    var m=t/7; if(m<=0) return 99;
+    var e=0; for(k=0;k<4;k++){ var d=Math.abs(seg[k][1]/m-w[k]); if(d>1.35) return 99; e+=d; }
+    return e;
+  }
+  function match(rs,idx,left){
+    if(idx+3>=rs.length) return null;
+    var seg=rs.slice(idx,idx+4), best=null, d, e;
+    for(d=0;d<10;d++){
+      if(left){
+        e=errOf(seg,WL[d]); if(e<99 && (!best||e<best.e)) best={d:d,e:e,t:'L'};
+        e=errOf(seg,WG[d]); if(e<99 && (!best||e<best.e)) best={d:d,e:e,t:'G'};
+      } else {
+        e=errOf(seg,WR[d]); if(e<99 && (!best||e<best.e)) best={d:d,e:e,t:'R'};
+      }
+    }
+    return best;
+  }
+  function guardOk(rs,s){
+    if(s+2>=rs.length) return 0;
+    var a=rs[s][1],b=rs[s+1][1],c=rs[s+2][1],m=(a+b+c)/3;
+    if(m<1) return 0;
+    if(Math.abs(a-m)>m*0.7||Math.abs(b-m)>m*0.7||Math.abs(c-m)>m*0.7) return 0;
+    return m;
+  }
+  function check13(s){
+    if(!/^\d{13}$/.test(s)) return false;
+    var sum=0; for(var i=0;i<12;i++) sum+=(+s[i])*(i%2?3:1);
+    return ((10-sum%10)%10)===(+s[12]);
+  }
+  function decodeBits(bits){
+    var rs=runsOf(bits), s, k, idx, digits, par, res, total;
+    for(s=0;s<rs.length-59;s++){
+      if(rs[s][0]!==1) continue;
+      if(!guardOk(rs,s)) continue;
+      idx=s+3; digits=[]; par=''; total=0;
+      for(k=0;k<6;k++){
+        res=match(rs,idx,true); if(!res) break;
+        digits.push(res.d); par+=res.t; total+=res.e; idx+=4;
+      }
+      if(k<6||total>7.2) continue;
+      var g=0; for(k=0;k<5;k++){ if(idx+k>=rs.length) break; g+=rs[idx+k][1]; }
+      var gm=g/5; if(gm<1) continue;
+      var gok=true; for(k=0;k<5;k++){ if(Math.abs(rs[idx+k][1]-gm)>gm*0.85) gok=false; }
+      if(!gok) continue;
+      idx+=5;
+      for(k=0;k<6;k++){
+        res=match(rs,idx,false); if(!res||res.t!=='R') break;
+        digits.push(res.d); total+=res.e; idx+=4;
+      }
+      if(k<6||total>7.2) continue;
+      var pi=P.indexOf(par); if(pi<0) continue;
+      var code=''+pi+digits.join('');
+      if(check13(code)) return code;
+    }
+    return null;
+  }
+  function grayRow(d,w,y){
+    var off=y*w*4, g=new Uint8Array(w), i, v, mn=999, mx=-1;
+    for(i=0;i<w;i++){
+      var o=off+i*4;
+      v=(d[o]*77+d[o+1]*151+d[o+2]*28)>>8;
+      g[i]=v; if(v<mn)mn=v; if(v>mx)mx=v;
+    }
+    if(mx-mn<45) return null;
+    g.min=mn; g.max=mx;
+    return g;
+  }
+  function thresh(g,frac){
+    var t=g.min+(g.max-g.min)*frac, n=g.length, out=new Uint8Array(n), i;
+    for(i=0;i<n;i++) out[i]=g[i]<t?1:0;
+    return out;
+  }
+  function reverse(a){var b=new Uint8Array(a.length);for(var i=0;i<a.length;i++)b[i]=a[a.length-1-i];return b;}
+  var FR=[0.5,0.42,0.6];
+
+  function scan(img,opts){
+    opts=opts||{};
+    var w=img.width,h=img.height,d=img.data;
+    if(!w||!h) return null;
+    var lines=opts.lines||9, i, y, g, code, t;
+    for(i=0;i<lines;i++){
+      y=Math.round(h*(0.16+0.68*(lines===1?0.5:i/(lines-1))));
+      if(y<0||y>=h) continue;
+      g=grayRow(d,w,y);
+      if(!g) continue;
+      for(t=0;t<FR.length;t++){
+        var bits=thresh(g,FR[t]);
+        code=decodeBits(bits); if(code) return {code:code,y:y};
+        code=decodeBits(reverse(bits)); if(code) return {code:code,y:y,rev:true};
+      }
+    }
+    return null;
+  }
+  return {scan:scan, check:check13, _d:{decodeBits:decodeBits,runsOf:runsOf,match:match}};
+})();
+
+/* ---- frame strategy for the camera: multi-scale / multi-line / transposed scanning ---- */
+var CAMSCAN=(function(){
+'use strict';
+var DEC=(typeof BC!=='undefined')?BC._d.decodeBits:null;
+
+function lum(d,o){ return (d[o]*77+d[o+1]*151+d[o+2]*28)>>8 }
+
+function row(d,W,H,x0,y,span,avg){
+  var g=new Uint8Array(span),i,k,s,cnt,v,mn=255,mx=0,o,yy;
+  for(i=0;i<span;i++){
+    s=0;cnt=0;
+    for(k=0;k<avg;k++){
+      yy=y+k-(avg>>1);
+      if(yy<0||yy>=H) continue;
+      o=((yy*W)+(x0+i))<<2;
+      s+=lum(d,o); cnt++;
+    }
+    v=cnt?(s/cnt)|0:0;
+    g[i]=v; if(v<mn)mn=v; if(v>mx)mx=v;
+  }
+  if(mx-mn<24) return null;
+  g.min=mn; g.max=mx;
+  return g;
+}
+
+function col(d,W,H,x,y0,span,avg){
+  var g=new Uint8Array(span),i,k,s,cnt,v,mn=255,mx=0,o,xx;
+  for(i=0;i<span;i++){
+    s=0;cnt=0;
+    for(k=0;k<avg;k++){
+      xx=x+k-(avg>>1);
+      if(xx<0||xx>=W) continue;
+      o=(((y0+i)*W)+xx)<<2;
+      s+=lum(d,o); cnt++;
+    }
+    v=cnt?(s/cnt)|0:0;
+    g[i]=v; if(v<mn)mn=v; if(v>mx)mx=v;
+  }
+  if(mx-mn<24) return null;
+  g.min=mn; g.max=mx;
+  return g;
+}
+
+function bits(g,frac){
+  var t=g.min+(g.max-g.min)*frac,n=g.length,out=new Uint8Array(n),i;
+  for(i=0;i<n;i++) out[i]=g[i]<t?1:0;
+  return out;
+}
+function rev(a){var b=new Uint8Array(a.length);for(var i=0;i<a.length;i++)b[i]=a[a.length-1-i];return b}
+
+var FRACS=[0.5,0.42,0.58,0.33,0.67];
+
+function scanRegion(d,W,H,reg,opt){
+  opt=opt||{};
+  var lines=opt.lines||15, avg=opt.avg||3, fr=opt.fracs||FRACS;
+  var rx=reg.x,ry=reg.y,rw=reg.w,rh=reg.h,i,j,g,b,code;
+  for(i=0;i<lines;i++){
+    var f=lines===1?0.5:0.08+0.84*(i/(lines-1));
+    if(opt.transpose){
+      g=col(d,W,H,rx+Math.round((rw-1)*f),ry,rh,avg);
+      if(!g) continue;
+      for(j=0;j<fr.length;j++){
+        b=bits(g,fr[j]);
+        code=DEC(b); if(code) return {code:code,line:f,transpose:true};
+        code=DEC(rev(b)); if(code) return {code:code,line:f,transpose:true,rev:true};
+      }
+    } else {
+      g=row(d,W,H,rx,ry+Math.round((rh-1)*f),rw,avg);
+      if(!g) continue;
+      for(j=0;j<fr.length;j++){
+        b=bits(g,fr[j]);
+        code=DEC(b); if(code) return {code:code,line:f};
+        code=DEC(rev(b)); if(code) return {code:code,line:f,rev:true};
+      }
+    }
+  }
+  return null;
+}
+
+/* phases: whole frame, middle band, centre crop, centre crop transposed */
+function regions(W,H){
+  var bw=Math.round(W*0.94), bh=Math.round(H*0.94);
+  var cw=Math.round(W*0.58), ch=Math.round(H*0.58);
+  var mw=Math.round(W*0.80), mh=Math.round(H*0.46);
+  return [
+    {x:Math.round((W-bw)/2),y:Math.round((H-bh)/2),w:bw,h:bh,lines:13,avg:3},
+    {x:Math.round((W-mw)/2),y:Math.round((H-mh)/2),w:mw,h:mh,lines:17,avg:3},
+    {x:Math.round((W-cw)/2),y:Math.round((H-ch)/2),w:cw,h:ch,lines:17,avg:5},
+    {x:Math.round((W-cw)/2),y:Math.round((H-ch)/2),w:cw,h:ch,lines:17,avg:5,transpose:true}
+  ];
+}
+
+/* run every phase; stop at the first hit. phase order can be rotated by the caller. */
+function scanAll(d,W,H,startPhase,maxPhases){
+  if(!DEC||!W||!H) return null;
+  var rs=regions(W,H), n=rs.length, i, reg, hit;
+  var count=maxPhases>0?Math.min(maxPhases,n):n;
+  for(i=0;i<count;i++){
+    reg=rs[(i+(startPhase||0))%n];
+    hit=scanRegion(d,W,H,reg,reg);
+    if(hit){ hit.phase=(i+(startPhase||0))%n; return hit }
+  }
+  return null;
+}
+
+return {scanAll:scanAll, scanRegion:scanRegion, regions:regions};
+})();
+
+</script>
+<script>
+/* ---- offline xlsx read/write + csv (no libraries, no network) ---- */
+var XL=(function(){
+'use strict';
+var CRC=(function(){var t=new Uint32Array(256),n,k,c;for(n=0;n<256;n++){c=n;for(k=0;k<8;k++)c=(c&1)?(0xEDB88320^(c>>>1)):(c>>>1);t[n]=c>>>0}return t})();
+function crc32(u8){var c=0xFFFFFFFF,i;for(i=0;i<u8.length;i++)c=CRC[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
+var TE=new TextEncoder(), TD=new TextDecoder('utf-8');
+function u16(b,o){return b[o]|(b[o+1]<<8)}
+function u32(b,o){return (b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0}
+
+async function inflateRaw(u8){
+  if(typeof DecompressionStream==='undefined') throw new Error('NO_INFLATE');
+  var s=new Blob([u8]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+
+async function unzip(input){
+  var u8=input instanceof Uint8Array?input:new Uint8Array(input), i, eocd=-1;
+  var lim=Math.max(0,u8.length-66000);
+  for(i=u8.length-22;i>=lim;i--){ if(u32(u8,i)===0x06054b50){eocd=i;break} }
+  if(eocd<0) throw new Error('BAD_ZIP');
+  var n=u16(u8,eocd+10), p=u32(u8,eocd+16), files={}, k;
+  for(k=0;k<n;k++){
+    if(p+46>u8.length||u32(u8,p)!==0x02014b50) break;
+    var method=u16(u8,p+10), csize=u32(u8,p+20), usize=u32(u8,p+24);
+    var nlen=u16(u8,p+28), elen=u16(u8,p+30), clen=u16(u8,p+32), lho=u32(u8,p+42);
+    var name=TD.decode(u8.subarray(p+46,p+46+nlen));
+    var lnlen=u16(u8,lho+26), lelen=u16(u8,lho+28);
+    files[name]={method:method,start:lho+30+lnlen+lelen,csize:csize,usize:usize};
+    p+=46+nlen+elen+clen;
+  }
+  async function bytes(name){
+    var f=files[name]; if(!f) return null;
+    var raw=u8.subarray(f.start,f.start+(f.csize||f.usize));
+    return f.method===0?raw:await inflateRaw(raw);
+  }
+  return {
+    names:Object.keys(files),
+    bytes:bytes,
+    text:async function(name){var b=await bytes(name);return b?TD.decode(b):null}
+  };
+}
+
+function xmlDoc(s){ return new DOMParser().parseFromString(s,'application/xml') }
+function tags(node,name){ return Array.prototype.slice.call(node.getElementsByTagNameNS('*',name)) }
+function txt(node){ var t=tags(node,'t'), i, s=''; for(i=0;i<t.length;i++) s+=t[i].textContent; return s }
+function colIdx(ref){
+  var m=/^([A-Z]+)/.exec(ref||''), i, v=0, s=m?m[1]:'A';
+  for(i=0;i<s.length;i++) v=v*26+(s.charCodeAt(i)-64);
+  return v-1;
+}
+
+async function readRows(input, sheetHint){
+  var zip=await unzip(input);
+  var sst=[];
+  if(zip.names.indexOf('xl/sharedStrings.xml')>=0){
+    var sx=xmlDoc(await zip.text('xl/sharedStrings.xml'));
+    tags(sx,'si').forEach(function(si){ sst.push(txt(si)) });
+  }
+  var sheetPath=null, sheetName=null;
+  if(zip.names.indexOf('xl/workbook.xml')>=0){
+    var wb=xmlDoc(await zip.text('xl/workbook.xml'));
+    var rels={};
+    if(zip.names.indexOf('xl/_rels/workbook.xml.rels')>=0){
+      var rd=xmlDoc(await zip.text('xl/_rels/workbook.xml.rels'));
+      tags(rd,'Relationship').forEach(function(r){ rels[r.getAttribute('Id')]=r.getAttribute('Target') });
+    }
+    var sheets=tags(wb,'sheet'), pick=null, i;
+    for(i=0;i<sheets.length;i++){
+      var nm=sheets[i].getAttribute('name')||'';
+      if(sheetHint && nm.toLowerCase()===sheetHint.toLowerCase()){ pick=sheets[i]; break }
+      if(!pick) pick=sheets[i];
+    }
+    if(pick){
+      var rid=pick.getAttribute('r:id')||pick.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id');
+      sheetName=pick.getAttribute('name');
+      var t=rid&&rels[rid]?rels[rid]:null;
+      if(t){ sheetPath=t.charAt(0)==='/'?t.slice(1):('xl/'+t.replace(/^\.\//,'')) }
+    }
+  }
+  if(!sheetPath||zip.names.indexOf(sheetPath)<0){
+    sheetPath=zip.names.filter(function(n){return /^xl\/worksheets\/sheet\d+\.xml$/.test(n)})[0];
+  }
+  if(!sheetPath) throw new Error('NO_SHEET');
+  var sd=xmlDoc(await zip.text(sheetPath)), out=[];
+  tags(sd,'row').forEach(function(r){
+    var cells=[], ri=parseInt(r.getAttribute('r')||'0',10)-1;
+    tags(r,'c').forEach(function(c){
+      var ref=c.getAttribute('r')||'', ci=colIdx(ref), t=c.getAttribute('t'), v='';
+      if(t==='s'){ var iv=tags(c,'v')[0]; v=iv?sst[parseInt(iv.textContent,10)]||'':'' }
+      else if(t==='inlineStr'){ v=txt(c) }
+      else { var vv=tags(c,'v')[0]; v=vv?vv.textContent:'' }
+      while(cells.length<ci) cells.push('');
+      cells[ci]=v;
+    });
+    out[ri]=cells;
+  });
+  for(var i=0;i<out.length;i++) if(!out[i]) out[i]=[];
+  return {name:sheetName, rows:out};
+}
+
+function esc(s){
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+function colName(i){ var s='',n=i+1; while(n>0){ var m=(n-1)%26; s=String.fromCharCode(65+m)+s; n=Math.floor((n-1)/26) } return s }
+
+function sheetXml(rows){
+  var out=['<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',
+    '<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>'];
+  rows.forEach(function(row,ri){
+    out.push('<row r="'+(ri+1)+'">');
+    row.forEach(function(v,ci){
+      var ref=colName(ci)+(ri+1);
+      if(v===null||v===undefined||v==='') return;
+      if(typeof v==='number'&&isFinite(v)) out.push('<c r="'+ref+'"><v>'+v+'</v></c>');
+      else out.push('<c r="'+ref+'" t="inlineStr"><is><t xml:space="preserve">'+esc(v)+'</t></is></c>');
+    });
+    out.push('</row>');
+  });
+  out.push('</sheetData></worksheet>');
+  return out.join('');
+}
+
+async function deflateRaw(u8){
+  if(typeof CompressionStream==='undefined') return null;
+  try{
+    var s=new Blob([u8]).stream().pipeThrough(new CompressionStream('deflate-raw'));
+    return new Uint8Array(await new Response(s).arrayBuffer());
+  }catch(e){ return null }
+}
+async function zipBuild(entries){
+  var parts=[], central=[], offset=0, i;
+  var dt=new Date(2026,0,1,0,0,0);
+  var dosTime=((dt.getHours()<<11)|(dt.getMinutes()<<5)|(dt.getSeconds()/2))&0xFFFF;
+  var dosDate=(((dt.getFullYear()-1980)<<9)|((dt.getMonth()+1)<<5)|dt.getDate())&0xFFFF;
+  function wr(arr){ parts.push(arr); offset+=arr.length }
+  for(i=0;i<entries.length;i++){
+    var nameU8=TE.encode(entries[i].name), raw=entries[i].data, method=0, data=raw;
+    var comp=await deflateRaw(raw);
+    if(comp && comp.length<raw.length){ data=comp; method=8 }
+    var crc=crc32(raw), local=new Uint8Array(30+nameU8.length), dv=new DataView(local.buffer);
+    dv.setUint32(0,0x04034b50,true); dv.setUint16(4,20,true); dv.setUint16(6,0,true);
+    dv.setUint16(8,method,true); dv.setUint16(10,dosTime,true); dv.setUint16(12,dosDate,true);
+    dv.setUint32(14,crc,true); dv.setUint32(18,data.length,true); dv.setUint32(22,raw.length,true);
+    dv.setUint16(26,nameU8.length,true); dv.setUint16(28,0,true);
+    local.set(nameU8,30);
+    var startOff=offset;
+    wr(local); wr(data);
+    var cen=new Uint8Array(46+nameU8.length), cv=new DataView(cen.buffer);
+    cv.setUint32(0,0x02014b50,true); cv.setUint16(4,20,true); cv.setUint16(6,20,true);
+    cv.setUint16(8,0,true); cv.setUint16(10,method,true); cv.setUint16(12,dosTime,true); cv.setUint16(14,dosDate,true);
+    cv.setUint32(16,crc,true); cv.setUint32(20,data.length,true); cv.setUint32(24,raw.length,true);
+    cv.setUint16(28,nameU8.length,true); cv.setUint16(30,0,true); cv.setUint16(32,0,true);
+    cv.setUint16(34,0,true); cv.setUint16(36,0,true); cv.setUint32(38,0,true); cv.setUint32(42,startOff,true);
+    cen.set(nameU8,46);
+    central.push(cen);
+  }
+  var cenStart=offset, cenLen=0;
+  for(i=0;i<central.length;i++){ parts.push(central[i]); offset+=central[i].length; cenLen+=central[i].length }
+  var eocd=new Uint8Array(22), ev=new DataView(eocd.buffer);
+  ev.setUint32(0,0x06054b50,true); ev.setUint16(4,0,true); ev.setUint16(6,0,true);
+  ev.setUint16(8,central.length,true); ev.setUint16(10,central.length,true);
+  ev.setUint32(12,cenLen,true); ev.setUint32(16,cenStart,true); ev.setUint16(20,0,true);
+  parts.push(eocd);
+  var total=0; for(i=0;i<parts.length;i++) total+=parts[i].length;
+  var out=new Uint8Array(total), pos=0;
+  for(i=0;i<parts.length;i++){ out.set(parts[i],pos); pos+=parts[i].length }
+  return out;
+}
+
+async function buildXlsx(sheetName, rows){
+  var files=[
+    {name:'[Content_Types].xml', data:TE.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'+
+      '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
+      '<Default Extension="xml" ContentType="application/xml"/>'+
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>'+
+      '<Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>'+
+      '</Types>')},
+    {name:'_rels/.rels', data:TE.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>'+
+      '</Relationships>')},
+    {name:'xl/workbook.xml', data:TE.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" '+
+      'xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">'+
+      '<sheets><sheet name="'+esc(sheetName||'Data')+'" sheetId="1" r:id="rId1"/></sheets></workbook>')},
+    {name:'xl/_rels/workbook.xml.rels', data:TE.encode('<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'+
+      '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+
+      '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>'+
+      '</Relationships>')},
+    {name:'xl/worksheets/sheet1.xml', data:TE.encode(sheetXml(rows))}
+  ];
+  return zipBuild(files);
+}
+
+function csvParse(text){
+  var rows=[], row=[], cur='', q=false, i, ch;
+  text=text.replace(/^\uFEFF/,'');
+  for(i=0;i<text.length;i++){
+    ch=text[i];
+    if(q){
+      if(ch==='"'){ if(text[i+1]==='"'){cur+='"';i++} else q=false }
+      else cur+=ch;
+    } else if(ch==='"') q=true;
+    else if(ch===','){ row.push(cur); cur='' }
+    else if(ch==='\n'){ row.push(cur); rows.push(row); row=[]; cur='' }
+    else if(ch==='\r'){}
+    else cur+=ch;
+  }
+  if(cur!==''||row.length){ row.push(cur); rows.push(row) }
+  return rows;
+}
+function csvBuild(rows){
+  return '\uFEFF'+rows.map(function(r){
+    return r.map(function(v){
+      var s=v===null||v===undefined?'':String(v);
+      return /[",\n]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s;
+    }).join(',');
+  }).join('\r\n');
+}
+
+return {readRows:readRows, buildXlsx:buildXlsx, csvParse:csvParse, csvBuild:csvBuild, unzip:unzip, crc32:crc32};
+})();
+
+</script>
+<script>
+/* ---- local state: data cache, edits, backups, sync queue ---- */
+var STORE=(function(){
+'use strict';
+var K_RAW='il.raw.v3', K_KNOWN='il.known.v3', K_QTY='il.qty.v3', K_PRC='il.price.v3',
+    K_BAK='il.bak.v3', K_CAM='il.cam', K_AT='il.at.v3', K_ROLE='il.role.v3';
+var mem={}, ok=true;
+function lsGet(k,d){
+  try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d }
+  catch(e){ ok=false; return mem[k]!==undefined?mem[k]:d }
+}
+function lsSet(k,v){
+  mem[k]=v;
+  try{ localStorage.setItem(k,JSON.stringify(v)); return true }
+  catch(e){ ok=false; return false }
+}
+function lsDel(k){ delete mem[k]; try{ localStorage.removeItem(k) }catch(e){} }
+
+/* ---------- the sheet ---------- */
+function raw(){ return lsGet(K_RAW,null) }
+function hasData(){ var r=lsGet(K_RAW,null); return !!(r&&r.r&&r.r.length) }
+function syncedAt(){ return lsGet(K_AT,0) }
+function known(){ return lsGet(K_KNOWN,{}) }
+
+/* rows: [{upc,dcs,desc,size,attr,price,qty,price0,qty0}] coming from the server */
+function setSnapshot(list){
+  var d=[],c=[],s=[],a=[],di=Object.create(null),ci=Object.create(null),si=Object.create(null),ai=Object.create(null);
+  var r=[],kn={},qm={},pm={},i,x;
+  function idx(arr,map,v){
+    v=(v===null||v===undefined)?'':String(v);
+    if(map[v]===undefined){ map[v]=arr.length; arr.push(v) }
+    return map[v];
+  }
+  for(i=0;i<list.length;i++){
+    x=list[i];
+    var price=num(x.price), qty=Math.round(num(x.qty));
+    var price0=num(x.price0===undefined?x.price:0), qty0=Math.round(num(x.qty0===undefined?x.qty:0));
+    r.push([String(x.upc),idx(d,di,x.desc),idx(c,ci,x.dcs),idx(s,si,x.size),idx(a,ai,x.attr),price,qty,price0,qty0]);
+    kn[x.upc]=[qty,price];
+    if(qty!==qty0) qm[x.upc]=qty;
+    if(price!==price0) pm[x.upc]=price;
+  }
+  lsSet(K_RAW,{r:r,d:d,c:c,s:s,a:a});
+  lsSet(K_KNOWN,kn);
+  lsSet(K_QTY,qm);
+  lsSet(K_PRC,pm);
+  lsSet(K_AT,Date.now());
+  return {count:r.length};
+}
+function num(v){
+  var n=parseFloat(v);
+  return isFinite(n)?n:0;
+}
+
+/* ---------- edits made here ---------- */
+function qtyMap(){ return lsGet(K_QTY,{}) }
+function saveQtyMap(m){ return lsSet(K_QTY,m) }
+function priceMap(){ return lsGet(K_PRC,{}) }
+function savePriceMap(m){ return lsSet(K_PRC,m) }
+
+/* what still has to go to the server: current value vs the last value we know the server has */
+function pending(){
+  var kn=known(), qm=qtyMap(), pm=priceMap(), out=[], upc, base, q, p, k;
+  for(upc in kn){
+    k=kn[upc];
+    q=(qm[upc]===undefined)?k[0]:qm[upc];
+    p=(pm[upc]===undefined)?k[1]:pm[upc];
+    if(q!==k[0]||p!==k[1]) out.push({upc:upc,qty:q,price:p});
+  }
+  return out;
+}
+function pendingCount(){ return pending().length }
+function markSynced(upc,qty,price){
+  var kn=known();
+  kn[upc]=[qty,price];
+  lsSet(K_KNOWN,kn);
+}
+function markSyncedAll(list){
+  var kn=known(),i,x;
+  for(i=0;i<list.length;i++){ x=list[i]; kn[x.upc]=[x.qty,x.price] }
+  lsSet(K_KNOWN,kn);
+}
+
+/* ---------- backups ---------- */
+function backups(){ return lsGet(K_BAK,[]) }
+function pushBackup(b){
+  var a=backups(); a.unshift(b);
+  if(a.length>20) a.length=20;
+  return lsSet(K_BAK,a);
+}
+function dropFirstBackup(){ var a=backups(); a.shift(); return lsSet(K_BAK,a) }
+
+/* ---------- misc ---------- */
+function camPref(){ try{ return localStorage.getItem(K_CAM) }catch(e){ return mem[K_CAM]||null } }
+function setCamPref(v){ mem[K_CAM]=v; try{ localStorage.setItem(K_CAM,v) }catch(e){} }
+function role(){ return lsGet(K_ROLE,null) }
+function setRole(r){ return lsSet(K_ROLE,r) }
+function wipe(){
+  [K_RAW,K_KNOWN,K_QTY,K_PRC,K_BAK,K_AT,K_ROLE].forEach(lsDel);
+}
+return {
+  raw:raw, hasData:hasData, setSnapshot:setSnapshot, syncedAt:syncedAt, known:known,
+  qtyMap:qtyMap, saveQtyMap:saveQtyMap, priceMap:priceMap, savePriceMap:savePriceMap,
+  pending:pending, pendingCount:pendingCount, markSynced:markSynced, markSyncedAll:markSyncedAll,
+  backups:backups, pushBackup:pushBackup, dropFirstBackup:dropFirstBackup,
+  camPref:camPref, setCamPref:setCamPref, role:role, setRole:setRole, wipe:wipe,
+  storageOk:function(){ return ok }
+};
+})();
+
+</script>
+<script>
+/* ---- import / export / users screens ---- */
+var IO=(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var modalEl=$('modal'), box=$('modalBox');
+var pending=null;
+
+function open(html,wide){
+  box.className='mbox'+(wide?' wide':'');
+  box.innerHTML=html;
+  modalEl.hidden=false;
+  var x=box.querySelector('.mx'); if(x) x.onclick=close;
+}
+function close(){ modalEl.hidden=true; box.innerHTML=''; pending=null }
+modalEl.addEventListener('mousedown',function(e){ if(e.target===modalEl) close() });
+document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!modalEl.hidden) close() });
+
+function head(title,sub){
+  return '<div class="mh"><div><div class="mt">'+title+'</div>'+(sub?'<div class="ms">'+sub+'</div>':'')+'</div>'
+    +'<button class="mx" aria-label="close">×</button></div>';
+}
+function stamp(t){var d=new Date(t),p=function(n){return (n<10?'0':'')+n};return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function nf(n){ return String(n) }
+
+/* ================= IMPORT ================= */
+function openImport(){
+  if(!guard()) return;
+  pending=null;
+  open(head('استيراد إكسيل لتحديث الرصيد','Excel import — stock update')
+    +'<div class="mbody">'
+    +'<div class="note">الملف لازم يكون بنفس شكل شيت <b>Data</b>: عمود <b>Global UPC Filter</b> وعمود <b>Str OH Qty</b>. '
+    +'مش هيتغيّر أى رقم قبل ما تشوف المعاينة وتوافق.</div>'
+    +'<label class="drop" id="drop"><input type="file" id="fileIn" accept=".xlsx,.xls,.csv" hidden>'
+    +'<div class="di">📄</div><div class="dt">اختار ملف الإكسيل</div><div class="ds">.xlsx أو .csv</div></label>'
+    +'<div id="impMsg" class="impmsg"></div>'
+    +'</div>'
+    +'<div class="mfoot"><button class="btn" id="cancelBtn">إلغاء</button></div>');
+  $('cancelBtn').onclick=close;
+  var drop=$('drop'), fi=$('fileIn');
+  drop.onclick=function(){ fi.click() };
+  fi.onchange=function(){ if(fi.files&&fi.files[0]) handleFile(fi.files[0]) };
+}
+
+function guard(){
+  var u=(window.APP&&APP.me)?APP.me():null;
+  if(!u||u.role!=='admin'){ if(window.APP) APP.toast('الإجراء دا للمدير بس'); return false }
+  return true;
+}
+function online(){ return (typeof navigator!=='undefined')?navigator.onLine!==false:true }
+
+function impMsg(t,err){ var el=$('impMsg'); if(el){ el.className='impmsg'+(err?' err':''); el.innerHTML=t } }
+
+async function handleFile(file){
+  impMsg('بنقرأ الملف…');
+  var rows;
+  try{
+    if(/\.csv$/i.test(file.name)){
+      rows=XL.csvParse(await file.text());
+    } else {
+      var res=await XL.readRows(await file.arrayBuffer(),'Data');
+      rows=res.rows;
+    }
+  }catch(e){
+    var m=e&&e.message==='NO_INFLATE'
+      ? 'المتصفح دا مش قادر يفك ملف xlsx. حوّله CSV وارفع CSV، أو افتح البرنامج من كروم / إيدج.'
+      : 'مش قادر أقرأ الملف. اتأكد إنه ملف إكسيل سليم.';
+    impMsg(m,true); return;
+  }
+  var parsed=validate(rows,file.name);
+  if(parsed.error){ impMsg(parsed.error,true); return }
+  pending=parsed;
+  renderPreview(parsed);
+}
+
+function normHdr(s){
+  return String(s||'').toLowerCase().replace(/[\s_\-.()\/]/g,'')
+    .replace(/[\u064b-\u0652]/g,'');
+}
+var UPC_H=['globalupcfilter','upc','upcfilter','barcode','الباركود','باركود','كودالصنف','الكود'];
+var QTY_H=['strohqty','qty','quantity','stock','stockqty','onhand','الرصيد','المخزون','الكميه','الكمية','رصيد'];
+
+function findCols(rows){
+  var lim=Math.min(rows.length,12), r, c, upc=-1, qty=-1, hdr=-1, h, i;
+  for(r=0;r<lim;r++){
+    upc=-1; qty=-1;
+    for(c=0;c<rows[r].length;c++){
+      h=normHdr(rows[r][c]);
+      if(upc<0&&UPC_H.indexOf(h)>=0) upc=c;
+      else if(qty<0&&QTY_H.indexOf(h)>=0) qty=c;
+    }
+    if(upc>=0&&qty>=0){ hdr=r; break }
+  }
+  if(hdr<0) return null;
+  return {hdr:hdr, upc:upc, qty:qty};
+}
+
+function normU(s){ return String(s||'').replace(/[^0-9]/g,'').replace(/^0+/,'') }
+
+function validate(rows,fname){
+  var cols=findCols(rows);
+  if(!cols) return {error:'مش لاقى عمود الباركود (Global UPC Filter) ولا عمود الرصيد (Str OH Qty) فى الملف. اتأكد إن الشيت بنفس شكل Data.'};
+  var items=APP.items(), seen={}, changed=[], unchanged=0, unmatched=[], invalid=[], dup=[];
+  var r, upcRaw, upc, q, item, cur, i;
+  for(r=cols.hdr+1;r<rows.length;r++){
+    upcRaw=rows[r][cols.upc]; q=rows[r][cols.qty];
+    var blank=(upcRaw===undefined||upcRaw===null||String(upcRaw).trim()==='')&&(q===undefined||String(q).trim()==='');
+    if(blank) continue;
+    upc=normU(upcRaw);
+    if(!upc||upc.length<6){ invalid.push({row:r+1,upc:String(upcRaw||''),val:String(q)}); continue }
+    if(seen[upc]){ dup.push({row:r+1,upc:upc}); continue }
+    seen[upc]=1;
+    item=items[upc];
+    if(!item){ unmatched.push({row:r+1,upc:String(upcRaw).trim()}); continue }
+    var qs=String(q===undefined||q===null?'':q).trim().replace(/,/g,'');
+    if(!/^\d+$/.test(qs)){ invalid.push({row:r+1,upc:upc,val:String(q===undefined?'':q)}); continue }
+    cur=item.qty; var nq=parseInt(qs,10);
+    if(nq===cur) unchanged++;
+    else changed.push({item:item,old:cur,nw:nq,row:r+1});
+  }
+  return {file:fname, cols:cols, changed:changed, unchanged:unchanged, unmatched:unmatched, invalid:invalid, dup:dup,
+          total:changed.length+unchanged+unmatched.length+invalid.length+dup.length};
+}
+
+function renderPreview(p){
+  var changed=p.changed.length;
+  var rowsHtml='', i, c;
+  for(i=0;i<p.changed.length&&i<300;i++){
+    c=p.changed[i];
+    rowsHtml+='<tr><td dir="ltr" style="text-align:right">'+esc(c.item.upc)+'</td>'
+      +'<td dir="auto">'+esc(c.item.desc)+'</td>'
+      +'<td dir="auto">'+esc(c.item.attr)+' · '+esc(c.item.size)+'</td>'
+      +'<td>'+nf(c.old)+'</td><td class="new">'+nf(c.nw)+'</td>'
+      +'<td class="'+(c.nw>c.old?'up':'down')+'" dir="ltr">'+(c.nw>c.old?'+':'')+(c.nw-c.old)+'</td></tr>';
+  }
+  if(!changed) rowsHtml='<tr class="blank"><td colspan="6">مفيش أى رقم هيتغيّر فى الملف دا</td></tr>';
+  var unHtml='';
+  if(p.unmatched.length){
+    unHtml='<div class="sub2">باركودات مش موجودة فى البرنامج (مش هتتطبق):</div><div class="tags">';
+    for(i=0;i<p.unmatched.length&&i<40;i++) unHtml+='<span class="tag">'+esc(p.unmatched[i].upc)+'</span>';
+    if(p.unmatched.length>40) unHtml+='<span class="tag more">+'+(p.unmatched.length-40)+'</span>';
+    unHtml+='</div>';
+  }
+  var invHtml='';
+  if(p.invalid.length){
+    invHtml='<div class="sub2">صفوف مرفوضة (رقم رصيد غير صالح):</div><div class="tags">';
+    for(i=0;i<p.invalid.length&&i<20;i++) invHtml+='<span class="tag bad">صف '+p.invalid[i].row+' · '+esc(p.invalid[i].upc)+'</span>';
+    invHtml+='</div>';
+  }
+  open(head('معاينة قبل التطبيق','Preview — nothing is applied yet')
+    +'<div class="mbody">'
+    +'<div class="fname">'+esc(p.file)+'</div>'
+    +'<div class="stats">'
+      +'<div class="st ch"><b>'+p.changed.length+'</b><span>هيتغيّر</span></div>'
+      +'<div class="st un"><b>'+p.unchanged+'</b><span>زى ما هو</span></div>'
+      +'<div class="st nm"><b>'+p.unmatched.length+'</b><span>باركود مش موجود</span></div>'
+      +'<div class="st iv"><b>'+(p.invalid.length+p.dup.length)+'</b><span>مرفوض</span></div>'
+    +'</div>'
+    +'<div class="ptable"><table><thead><tr><th>UPC</th><th>الصنف</th><th>اللون · المقاس</th>'
+    +'<th>القديم</th><th>الجديد</th><th>الفرق</th></tr></thead><tbody>'+rowsHtml+'</tbody></table></div>'
+    +(p.changed.length>300?'<div class="note">بيظهر أول 300 سطر من '+p.changed.length+'. كلهم هيتطبقوا.</div>':'')
+    +unHtml+invHtml
+    +'<div class="note">هيتعمل نسخة احتياطية أوتوماتيك قبل التطبيق، وتقدر ترجعها بزرار واحد.</div>'
+    +'</div>'
+    +'<div class="mfoot">'
+      +'<button class="btn" id="cancelBtn">إلغاء</button>'
+      +'<button class="btn dark" id="applyBtn"'+(changed?'':' disabled')+'>تطبيق '+changed+' تعديل</button>'
+    +'</div>',true);
+  $('cancelBtn').onclick=close;
+  $('applyBtn').onclick=apply;
+}
+
+function apply(){
+  if(!guard()||!pending) return;
+  if(!online()){ impMsg('الاستيراد محتاج نت — وصّل النت وجرب تانى. مفيش حاجة اتغيّرت.',true); return }
+  var p=pending, u=APP.me()||{};
+  var before=JSON.parse(JSON.stringify(STORE.qtyMap()));
+  var beforeP=JSON.parse(JSON.stringify(STORE.priceMap()));
+  STORE.pushBackup({id:'b'+Date.now(),at:Date.now(),by:u.id,byName:u.name||u.user,map:before,pmap:beforeP,
+    counts:{changed:p.changed.length,unchanged:p.unchanged,unmatched:p.unmatched.length,invalid:p.invalid.length}});
+  var map=STORE.qtyMap(), i;
+  for(i=0;i<p.changed.length;i++) map[p.changed[i].item.upc]=p.changed[i].nw;
+  STORE.saveQtyMap(map);
+  APP.applyQty(STORE.qtyMap(),STORE.priceMap());
+  if(window.APP&&APP.sync) APP.sync();
+  var b=STORE.backups()[0];
+  open(head('تم التطبيق','Applied')
+    +'<div class="mbody">'
+    +'<div class="done"><div class="dnum">'+p.changed.length+'</div><div class="dtxt">صنف اتحدّث رصيده</div></div>'
+    +'<div class="stats small">'
+      +'<div class="st un"><b>'+p.unchanged+'</b><span>زى ما هو</span></div>'
+      +'<div class="st nm"><b>'+p.unmatched.length+'</b><span>مش موجود — ماتغيّرش</span></div>'
+      +'<div class="st iv"><b>'+(p.invalid.length+p.dup.length)+'</b><span>مرفوض</span></div>'
+    +'</div>'
+    +'<div class="note">النسخة الاحتياطية اتحفظت: <span dir="ltr">'+stamp(b.at)+'</span></div>'
+    +'</div>'
+    +'<div class="mfoot">'
+      +'<button class="btn" id="undoBtn">تراجع عن الاستيراد</button>'
+      +'<button class="btn dark" id="okBtn">تمام</button>'
+    +'</div>');
+  $('okBtn').onclick=close;
+  $('undoBtn').onclick=undo;
+}
+
+function undo(){
+  if(!guard()) return;
+  var b=STORE.backups()[0];
+  if(!b){ APP.toast('مفيش نسخة احتياطية'); return }
+  STORE.saveQtyMap(b.map||{});
+  if(b.pmap) STORE.savePriceMap(b.pmap);
+  STORE.dropFirstBackup();
+  APP.applyQty(STORE.qtyMap(),STORE.priceMap());
+  close();
+  APP.toast('تم الرجوع للنسخة الاحتياطية');
+}
+
+/* ================= EXPORT ================= */
+async function exportXlsx(){
+  if(!guard()) return;
+  var all=APP.all(), i, rows=[['Global UPC Filter','DCS','Desc1','Size','Attr','Price','Str OH Qty']];
+  for(i=0;i<all.length;i++){
+    var o=all[i];
+    rows.push([o.upc, o.dcs, o.desc, o.size, o.attr, o.price, o.qty]);
+  }
+  try{
+    var bytes=await XL.buildXlsx('Data',rows);
+    var d=new Date(), pad=function(n){return (n<10?'0':'')+n};
+    var name='items-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.xlsx';
+    download(new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),name);
+    APP.toast('تم تصدير '+all.length+' صنف');
+  }catch(e){ APP.toast('التصدير فشل: '+(e.message||e)) }
+}
+function download(blob,name){
+  var a=document.createElement('a'), url=URL.createObjectURL(blob);
+  a.href=url; a.download=name; document.body.appendChild(a); a.click();
+  setTimeout(function(){ URL.revokeObjectURL(url); a.remove() },3000);
+}
+
+/* ================= USERS ================= */
+var ulist=[];
+function openUsers(){
+  if(!guard()) return;
+  open(head('المستخدمين والصلاحيات','Users &amp; permissions')
+    +'<div class="mbody"><div id="uWrap">بنحمّل…</div>'
+    +'<div class="addform"><div class="afh">إضافة موظف</div>'
+    +'<div class="afg"><input id="nuName" placeholder="الاسم"><input id="nuUser" placeholder="اسم الدخول (إنجليزى وأرقام)" dir="ltr">'
+    +'<input id="nuPass" placeholder="كلمة السر" type="password" dir="ltr">'
+    +'<select id="nuRole"><option value="employee">موظف — بحث بس</option><option value="admin">مدير — كل حاجة</option></select>'
+    +'<button class="btn dark" id="addBtn">إضافة</button></div>'
+    +'<div class="aferr" id="afErr"></div></div>'
+    +'<div class="note">الصلاحيات محفوظة فى قاعدة البيانات: المدير يستورد ويصدّر ويعدّل ويدير المستخدمين، والموظف يبحث ويقرأ بس. إيقاف الموظف بيمنعه من الدخول ومن قراءة الشيت.</div>'
+    +'</div>'
+    +'<div class="mfoot"><button class="btn" id="closeBtn">إغلاق</button></div>',true);
+  $('closeBtn').onclick=close;
+  $('addBtn').onclick=addUserFromForm;
+  loadUsers();
+}
+function afErr(t){ var e=$('afErr'); if(e) e.textContent=t||'' }
+function loadUsers(){
+  var wrap=$('uWrap'); if(!wrap) return;
+  SB.select('il_profiles','select=id,username,name,role,active,created_at&order=created_at.asc')
+  .then(function(list){
+    ulist=list||[];
+    var meId=(SB.user()&&SB.user().id)||'', rows='', i, u, isMe;
+    for(i=0;i<ulist.length;i++){
+      u=ulist[i]; isMe=(u.id===meId);
+      rows+='<tr><td>'+esc(u.name||'—')+'</td><td dir="ltr" style="text-align:right">'+esc(u.username)+'</td>'
+        +'<td><span class="role '+(u.role==='admin'?'ad':'em')+'">'+(u.role==='admin'?'مدير':'موظف')+'</span></td>'
+        +'<td>'+(u.active===false?'<span class="off">موقوف</span>':'<span class="on">شغال</span>')+'</td>'
+        +'<td class="acts">'
+        +(isMe?'<span class="me">انت</span>':
+          '<button class="lnk" data-act="pw" data-id="'+esc(u.username)+'">باسورد</button>'
+          +'<button class="lnk" data-act="role" data-id="'+esc(u.id)+'">'+(u.role==='admin'?'خليه موظف':'خليه مدير')+'</button>'
+          +'<button class="lnk" data-act="act" data-id="'+esc(u.id)+'">'+(u.active===false?'تشغيل':'إيقاف')+'</button>')
+        +'</td></tr>';
+    }
+    wrap.innerHTML='<div class="utable"><table><thead><tr><th>الاسم</th><th>اسم الدخول</th><th>الصلاحية</th><th>الحالة</th><th></th></tr></thead><tbody>'
+      +rows+'</tbody></table></div>';
+    Array.prototype.forEach.call(wrap.querySelectorAll('.lnk'),function(b){
+      b.onclick=function(){ userAction(b.getAttribute('data-act'),b.getAttribute('data-id')) };
+    });
+  })
+  .catch(function(e){
+    wrap.innerHTML='<div class="aferr">مش قادر أجيب المستخدمين ('+esc(e.message||'خطأ')+')</div>';
+  });
+}
+function addUserFromForm(){
+  if(!guard()) return;
+  if(!online()){ afErr('محتاج نت عشان تضيف موظف'); return }
+  var name=($('nuName').value||'').trim(), un=($('nuUser').value||'').trim().toLowerCase(), pw=$('nuPass').value||'', role=$('nuRole').value;
+  if(!name){ afErr('اكتب الاسم'); return }
+  if(!SB.validUser(un)){ afErr('اسم الدخول 3 حروف على الأقل، حروف إنجليزى صغيرة وأرقام و . _ - بس'); return }
+  if(pw.length<6){ afErr('كلمة السر 6 حروف على الأقل'); return }
+  var btn=$('addBtn'); btn.disabled=true; afErr('');
+  SB.rpc('il_create_user',{p_username:un,p_password:pw,p_name:name,p_role:role})
+  .then(function(){
+    $('nuName').value=''; $('nuUser').value=''; $('nuPass').value='';
+    APP.toast('تم إضافة '+name);
+    loadUsers();
+  })
+  .catch(function(e){
+    var m=String(e.message||'');
+    if(m.indexOf('exists')>=0) afErr('اسم الدخول دا مستخدم بالفعل');
+    else if(m.indexOf('not_admin')>=0) afErr('الإجراء دا للمدير بس');
+    else if(m.indexOf('weak')>=0) afErr('كلمة السر ضعيفة');
+    else afErr('مش قادر أضيف ('+m+')');
+  })
+  .finally(function(){ btn.disabled=false });
+}
+function userAction(act,id){
+  if(!guard()) return;
+  if(!online()){ APP.toast('محتاج نت'); return }
+  if(act==='role'){
+    var u=null, i;
+    for(i=0;i<ulist.length;i++) if(ulist[i].id===id) u=ulist[i];
+    if(!u) return;
+    SB.patch('il_profiles','id=eq.'+encodeURIComponent(id),{role:(u.role==='admin'?'employee':'admin')})
+      .then(function(){ loadUsers() })
+      .catch(function(e){ APP.toast('مش قادر أغيّر ('+e.message+')') });
+    return;
+  }
+  if(act==='act'){
+    var v=null;
+    for(i=0;i<ulist.length;i++) if(ulist[i].id===id) v=ulist[i];
+    if(!v) return;
+    SB.patch('il_profiles','id=eq.'+encodeURIComponent(id),{active:(v.active===false)})
+      .then(function(){ loadUsers() })
+      .catch(function(e){ APP.toast('مش قادر أغيّر ('+e.message+')') });
+    return;
+  }
+  if(act==='pw'){
+    var np=prompt('كلمة سر جديدة لـ '+id+' (6 حروف على الأقل)');
+    if(!np) return;
+    if(np.length<6){ APP.toast('كلمة السر قصيرة'); return }
+    SB.rpc('il_admin_set_password',{p_username:id,p_password:np})
+      .then(function(){ APP.toast('اتغيرت كلمة السر') })
+      .catch(function(e){ APP.toast('مش قادر أغيّر ('+e.message+')') });
+  }
+}
+
+function openMyPassword(){
+  var me=APP.me(); if(!me) return;
+  open(head('تغيير كلمة السر','Change password')
+    +'<div class="mbody">'
+    +'<div class="afg col"><input id="pwOld" type="password" dir="ltr" placeholder="كلمة السر الحالية">'
+    +'<input id="pwNew" type="password" dir="ltr" placeholder="الجديدة">'
+    +'<input id="pwNew2" type="password" dir="ltr" placeholder="الجديدة تانى"></div>'
+    +'<div class="aferr" id="pwErr"></div>'
+    +'</div>'
+    +'<div class="mfoot"><button class="btn" id="cancelBtn">إلغاء</button><button class="btn dark" id="savePw">حفظ</button></div>');
+  $('cancelBtn').onclick=close;
+  $('savePw').onclick=function(){
+    var e=$('pwErr'), oldp=$('pwOld').value, a=$('pwNew').value, b=$('pwNew2').value;
+    if(!online()){ e.textContent='محتاج نت عشان تغيّر كلمة السر'; return }
+    if(a.length<6){ e.textContent='الجديدة 6 حروف على الأقل'; return }
+    if(a!==b){ e.textContent='الجديدتين مش زى بعض'; return }
+    e.textContent='';
+    SB.rpc('il_set_password',{p_old:oldp,p_new:a})
+    .then(function(){ close(); APP.toast('اتغيرت كلمة السر') })
+    .catch(function(err){
+      var m=String(err.message||'');
+      if(m.indexOf('bad_old')>=0) e.textContent='كلمة السر الحالية غلط';
+      else if(m.indexOf('weak')>=0) e.textContent='كلمة السر ضعيفة';
+      else e.textContent='مش قادر أغيّر ('+m+')';
+    });
+  };
+}
+
+
+/* ================= DATA SHEET (admin only) ================= */
+var dstate={q:'',f:'all',page:0,per:100};
+
+function toNum(s){
+  s=String(s).replace(/[٠-٩]/g,function(d){ return String('٠١٢٣٤٥٦٧٨٩'.indexOf(d)) })
+             .replace(/[,\s]/g,'').trim();
+  if(s==='') return null;
+  var v=Number(s);
+  return isFinite(v)?v:null;
+}
+function dlist(){
+  var all=APP.all(), out=[], i, o, q=dstate.q.trim().toLowerCase(), f=dstate.f,
+      qm=STORE.qtyMap(), pm=STORE.priceMap(), changed;
+  for(i=0;i<all.length;i++){
+    o=all[i];
+    changed=(qm[o.upc]!==undefined)||(pm[o.upc]!==undefined);
+    if(f==='chg'&&!changed) continue;
+    if(f==='out'&&!(o.qty<=0)) continue;
+    if(f==='low'&&!(o.qty>0&&o.qty<3)) continue;
+    if(f==='ok'&&!(o.qty>=3)) continue;
+    if(f==='zero'&&!(o.price===0)) continue;
+    if(q){
+      var hay=(o.upc+' '+o.desc+' '+o.dcs+' '+o.attr+' '+o.size).toLowerCase();
+      if(hay.indexOf(q)<0) continue;
+    }
+    out.push(o);
+  }
+  return out;
+}
+function openData(){
+  if(!guard()) return;
+  dstate.page=0;
+  open(head('البيانات','Data sheet — كل الأصناف')
+    +'<div class="mbody">'
+    +'<div class="dbar">'
+      +'<input id="dq" dir="auto" placeholder="ابحث بالباركود أو الوصف أو اللون أو المقاس…" value="'+esc(dstate.q)+'">'
+      +'<select id="df">'
+        +'<option value="all">كل الأصناف</option>'
+        +'<option value="ok">متاح</option>'
+        +'<option value="low">قليل</option>'
+        +'<option value="out">نفد</option>'
+        +'<option value="zero">سعر صفر</option>'
+        +'<option value="chg">اللي اتغيّر</option>'
+      +'</select>'
+    +'</div>'
+    +'<div class="dcount" id="dcount"></div>'
+    +'<div class="dtable"><table><thead><tr>'
+      +'<th>UPC</th><th>الصنف</th><th>DCS</th><th>المقاس</th><th>اللون</th><th>السعر</th><th>المخزون</th>'
+    +'</tr></thead><tbody id="dbody"></tbody></table></div>'
+    +'<div class="dpager" id="dpager"></div>'
+    +'<div class="note">دوس على السعر أو المخزون عشان تعدّل الرقم. كل تعديل بياخد نسخة احتياطية لوحده، والصفوف اللي اتغيّرت معلّمة.</div>'
+    +'</div>'
+    +'<div class="mfoot">'
+      +'<button class="btn" id="dUndo">تراجع عن آخر تعديل</button>'
+      +'<button class="btn dark" id="dClose">تمام</button>'
+    +'</div>',true);
+  $('dClose').onclick=close;
+  $('dUndo').onclick=undoLast;
+  var dq=$('dq');
+  dq.oninput=function(){ dstate.q=dq.value; dstate.page=0; paint(); };
+  $('df').value=dstate.f;
+  $('df').onchange=function(){ dstate.f=this.value; dstate.page=0; paint(); };
+  $('dbody').addEventListener('click',function(e){
+    var td=e.target;
+    while(td&&td!==this&&!(td.tagName==='TD'&&td.className.indexOf('ed')>-1)) td=td.parentNode;
+    if(td&&td!==this&&td.getAttribute('data-f')) startEdit(td);
+  });
+  paint();
+}
+function paint(){
+  var list=dlist(), n=list.length, per=dstate.per, pages=Math.max(1,Math.ceil(n/per));
+  if(dstate.page>=pages) dstate.page=pages-1;
+  if(dstate.page<0) dstate.page=0;
+  var from=dstate.page*per, to=Math.min(n,from+per);
+  var qm=STORE.qtyMap(), pm=STORE.priceMap(), i, o, changed, html='';
+  for(i=from;i<to;i++){
+    o=list[i];
+    changed=(qm[o.upc]!==undefined)||(pm[o.upc]!==undefined);
+    html+='<tr class="drow'+(changed?' chg':'')+'" data-upc="'+esc(o.upc)+'">'
+      +'<td class="upc" dir="ltr">'+esc(o.upc)+(changed?'<i class="chgb">معدّل</i>':'')+'</td>'
+      +'<td class="dsc">'+esc(o.desc)+'</td>'
+      +'<td class="dcs" dir="ltr">'+esc(o.dcs)+'</td>'
+      +'<td>'+esc(o.size)+'</td>'
+      +'<td>'+esc(o.attr)+'</td>'
+      +'<td class="ed num" data-f="price" dir="ltr">'+esc(o.price)+'</td>'
+      +'<td class="ed num" data-f="qty" dir="ltr">'+esc(o.qty)+'</td>'
+    +'</tr>';
+  }
+  var body=$('dbody'); if(body) body.innerHTML=html;
+  var cnt=$('dcount');
+  if(cnt){
+    cnt.textContent=(n===APP.all().length? n+' صنف' : n+' من '+APP.all().length+' صنف')
+      + (n?(' · بيظهر '+(from+1)+'–'+to):' · مفيش نتايج');
+  }
+  var pg=$('dpager');
+  if(pg){
+    pg.innerHTML='<button id="dPrev"'+(dstate.page<=0?' disabled':'')+'>السابق</button>'
+      +'<span dir="ltr">'+(dstate.page+1)+' / '+pages+'</span>'
+      +'<button id="dNext"'+(dstate.page>=pages-1?' disabled':'')+'>التالى</button>';
+    var p=$('dPrev'), q=$('dNext');
+    if(p) p.onclick=function(){ if(dstate.page>0){ dstate.page--; paint() } };
+    if(q) q.onclick=function(){ if(dstate.page<pages-1){ dstate.page++; paint() } };
+  }
+}
+function startEdit(td){
+  if(td.querySelector('input')) return;
+  var f=td.getAttribute('data-f'), tr=td.parentNode, upc=tr.getAttribute('data-upc'), cur=td.textContent;
+  td.innerHTML='<input class="dinp" dir="ltr" inputmode="'+(f==='qty'?'numeric':'decimal')+'" value="'+esc(cur)+'">';
+  var inp=td.querySelector('input'), done=false;
+  inp.focus(); try{ inp.select() }catch(e){}
+  function finish(commit){
+    if(done) return; done=true;
+    if(commit) saveEdit(upc,f,inp.value); else paint();
+  }
+  inp.addEventListener('keydown',function(e){
+    if(e.key==='Enter'){ e.preventDefault(); finish(true) }
+    else if(e.key==='Escape'){ e.preventDefault(); finish(false) }
+  });
+  inp.addEventListener('blur',function(){ finish(true) });
+}
+function saveEdit(upc,f,raw){
+  var all=APP.all(), i, item=null;
+  for(i=0;i<all.length;i++) if(all[i].upc===upc){ item=all[i]; break }
+  if(!item){ paint(); return }
+  var v=toNum(raw);
+  if(v===null||v<0){ APP.toast('رقم غير صالح'); paint(); return }
+  v=(f==='qty')?Math.round(v):Math.round(v*100)/100;
+  var qm=STORE.qtyMap(), pm=STORE.priceMap();
+  var snapQ=JSON.parse(JSON.stringify(qm)), snapP=JSON.parse(JSON.stringify(pm));
+  var base=(f==='qty')?item.base:item.basePrice;
+  var had=(f==='qty')?qm[upc]:pm[upc];
+  var map=(f==='qty')?qm:pm;
+  if(v===base) delete map[upc]; else map[upc]=v;
+  var u=APP.me()||{};
+  STORE.pushBackup({id:'b'+Date.now(),at:Date.now(),by:u.id,byName:u.name||u.user||'',
+    map:snapQ,pmap:snapP,
+    counts:{manual:1,upc:upc,field:f,from:(had===undefined?base:had),to:v}});
+  if(f==='qty') STORE.saveQtyMap(qm); else STORE.savePriceMap(pm);
+  APP.applyQty(STORE.qtyMap(),STORE.priceMap());
+  paint();
+  if(APP.sync) APP.sync();
+  APP.toast('اتحفظ · '+upc);
+}
+function undoLast(){
+  if(!guard()) return;
+  var b=STORE.backups()[0];
+  if(!b){ APP.toast('مفيش نسخة احتياطية'); return }
+  STORE.saveQtyMap(b.map||{});
+  STORE.savePriceMap(b.pmap||{});
+  STORE.dropFirstBackup();
+  APP.applyQty(STORE.qtyMap(),STORE.priceMap());
+  paint();
+  if(APP.sync) APP.sync();
+  APP.toast('تم الرجوع للنسخة الاحتياطية');
+}
+
+/* ================= INSTALL ON PHONE ================= */
+var SHARE_ICON='<span class="ioshare"><svg viewBox="0 0 24 24"><path d="M12 3.2v11.2"/><path d="M8.2 6.6 12 2.9l3.8 3.7"/><path d="M6.2 11.4H5.1A1.6 1.6 0 0 0 3.5 13v6.2a1.6 1.6 0 0 0 1.6 1.6h13.8a1.6 1.6 0 0 0 1.6-1.6V13a1.6 1.6 0 0 0-1.6-1.6h-1.1"/></svg></span>';
+function installHelp(ios){
+  var steps = ios
+    ? '<ol class="steps">'
+      +'<li>اتأكد إنك فاتح اللينك من <b>سفارى</b>.</li>'
+      +'<li>دوس على زرار <b>المشاركة</b> '+SHARE_ICON+' (المربع اللي فوقه سهم) تحت في الشريط.</li>'
+      +'<li>انزل في القائمة واختار <b>إضافة إلى الشاشة الرئيسية</b>.</li>'
+      +'<li>دوس <b>إضافة</b> فوق. الأيقونة هتنزل على الشاشة الرئيسية.</li>'
+      +'</ol>'
+    : '<ol class="steps">'
+      +'<li>افتح اللينك من <b>كروم</b>.</li>'
+      +'<li>دوس على النقط التلاتة <b>⋮</b> فوق على اليمين.</li>'
+      +'<li>اختار <b>تثبيت التطبيق</b>، أو <b>إضافة إلى الشاشة الرئيسية</b> لو مش موجودة.</li>'
+      +'<li>دوس <b>تثبيت</b>. الأيقونة هتنزل على الشاشة الرئيسية.</li>'
+      +'</ol>';
+  open(head('تثبيت البرنامج على الموبايل','INSTALL ON PHONE')
+    +'<div class="mbody">'+steps
+    +'<div class="note">بعد التثبيت البرنامج بيفتح من الأيقونة على الشاشة الرئيسية زي أي تطبيق، من غير شريط المتصفح. كلمة السر وكل البيانات هي هي.</div>'
+    +'</div>'
+    +'<div class="mfoot"><button class="btn" id="insClose">تمام</button></div>');
+  var c=$('insClose'); if(c) c.onclick=close;
+}
+
+return {openImport:openImport, exportXlsx:exportXlsx, openUsers:openUsers, openData:openData, openMyPassword:openMyPassword, installHelp:installHelp, close:close};
+})();
+
+</script>
 <script>
 (function(){
 'use strict';
-var KEY='il_gate_v1';
-var pw=document.getElementById('pw'),err=document.getElementById('err'),go=document.getElementById('go'),
-    rem=document.getElementById('rem'),load=document.getElementById('load'),gate=document.getElementById('gate');
-function fail(msg){load.hidden=true;gate.style.opacity=1;gate.style.visibility='visible';go.disabled=false;err.textContent=msg}
-async function open(p){
-  go.disabled=true;err.textContent='';load.hidden=false;gate.style.opacity=.25;
-  try{
-    if(!window.crypto||!crypto.subtle) throw new Error('nosubtle');
-    var r=await fetch('app.enc',{cache:'no-store'});
-    if(!r.ok) throw new Error('net');
-    var buf=new Uint8Array(await r.arrayBuffer());
-    if(buf.length<45) throw new Error('net');
-    var salt=buf.slice(0,16),iv=buf.slice(16,28),tag=buf.slice(28,44),ct=buf.slice(44);
-    var base=await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
-    var key=await crypto.subtle.deriveKey({name:'PBKDF2',salt:salt,iterations:310000,hash:'SHA-256'},base,
-      {name:'AES-GCM',length:256},false,['decrypt']);
-    var body=new Uint8Array(ct.length+16);body.set(ct);body.set(tag,ct.length);
-    var plain;
-    try{ plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:iv,tagLength:128},key,body) }
-    catch(e){ throw new Error('bad') }
-    var html=new TextDecoder('utf-8').decode(plain);
-    if(html.indexOf('<html')<0) throw new Error('bad');
-    try{ if(rem.checked) localStorage.setItem(KEY,p); else localStorage.removeItem(KEY) }catch(e){}
-    document.open();document.write(html);document.close();
-  }catch(e){
-    if(e.message==='bad') fail('كلمة السر غلط');
-    else if(e.message==='nosubtle') fail('المتصفح دا قديم. افتح اللينك من كروم أو سفارى جديد.');
-    else fail('مش قادر أحمّل الملف. اتأكد من النت وجرب تانى.');
-    try{ pw.focus() }catch(e2){}
+var RAW=STORE.raw()||{r:[],d:[],c:[],s:[],a:[]}, VER=window.__VERSION__;
+var $=function(id){return document.getElementById(id)};
+var inp=$('q'), cardBody=$('cardBody'), tb=$('tb'), note=$('note'), resBox=$('results'),
+    modelCnt=$('modelCnt'), camWrap=$('cam'), video=$('camVideo'), camMsg=$('camMsg'),
+    camSt=$('camState'), camBtn=$('camBtn'), flashEl=$('camFlash'), toastEl=$('toast');
+
+/* ---------- data ---------- */
+function normU(s){return String(s).replace(/[^0-9]/g,'').replace(/^0+/,'')}
+function normAr(s){return String(s).toLowerCase().replace(/[\u0623\u0625\u0622\u0671]/g,'\u0627').replace(/\u0649/g,'\u064a').replace(/\u0629/g,'\u0647').replace(/[\u064b-\u0652\u0640]/g,'')}
+var rows=[], upcMap=Object.create(null), groups=Object.create(null), TOTAL=0;
+function buildRows(){
+  rows=[]; upcMap=Object.create(null); groups=Object.create(null);
+  var i,x,o,g;
+  for(i=0;i<RAW.r.length;i++){
+    x=RAW.r[i];
+    o={upc:x[0],desc:RAW.d[x[1]],dcs:RAW.c[x[2]],size:RAW.s[x[3]],attr:RAW.a[x[4]],
+       price:x[5],qty:x[6],
+       basePrice:(x[7]===undefined?x[5]:x[7]),base:(x[8]===undefined?x[6]:x[8])};
+    o.nu=normU(o.upc);
+    o.hay=normAr(o.desc+' '+o.dcs+' '+o.attr+' '+o.size);
+    rows.push(o);
+    if(!upcMap[o.nu]) upcMap[o.nu]=o;
+    g=groups[o.desc]||(groups[o.desc]=[]);
+    g.push(o);
+  }
+  TOTAL=rows.length;
+  var ic=$('itemCount'); if(ic) ic.textContent=TOTAL;
+}
+buildRows();
+
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function statusOf(q){
+  if(q<=0) return {t:'نفد',c:'out'};
+  if(q<3)  return {t:'قليل',c:'low'};
+  return {t:'متاح',c:'ok'};
+}
+function findUpc(q){
+  var n=normU(q);
+  if(!n) return null;
+  if(upcMap[n]) return upcMap[n];
+  if(n.length>=12){
+    var m=normU(n.slice(0,-1));
+    if(upcMap[m]) return upcMap[m];
+  }
+  return null;
+}
+
+/* ---------- render ---------- */
+var cur=null, expanded=false, RECENT=[];
+
+function recentBlock(){
+  if(!RECENT.length) return '';
+  var h='<div class="recent"><div class="rh">آخر ما تم بحثه <i>RECENT</i></div><div class="rlist">',i,o,st;
+  for(i=0;i<RECENT.length;i++){
+    o=RECENT[i]; st=statusOf(o.qty);
+    h+='<div class="ri" data-upc="'+esc(o.upc)+'">'
+      +'<span class="ru" dir="ltr">'+esc(o.upc)+'</span>'
+      +'<span class="rm" dir="auto">'+esc(o.attr)+' · '+esc(o.size)+'</span>'
+      +'<span class="pill '+st.c+'" style="padding:1px 7px;font-size:9.5px"><span class="pd" style="width:5px;height:5px"></span>'+st.t+'</span>'
+      +'</div>';
+  }
+  return h+'</div></div>';
+}
+function pushRecent(r){
+  RECENT=RECENT.filter(function(x){return x.upc!==r.upc});
+  RECENT.unshift(r); if(RECENT.length>7) RECENT.length=7;
+}
+
+function renderCard(r){
+  var st=statusOf(r.qty);
+  cardBody.innerHTML=
+    '<div class="desc" dir="auto">'+esc(r.desc)+'</div>'
+   +'<div class="tiles">'
+     +'<div class="tile"><div class="tl">السعر <i>PRICE</i></div><div class="tv">'+r.price+'<small>EGP</small></div></div>'
+     +'<div class="tile"><div class="tl">المخزون <i>STOCK</i></div><div class="tv">'+r.qty+'</div></div>'
+   +'</div>'
+   +'<div><span class="pill '+st.c+'"><span class="pd"></span>'+st.t+'</span></div>'
+   +'<div class="kv"><span class="k">القسم <i>DEPARTMENT</i></span><span class="v" dir="auto">'+esc(r.dcs)+'</span></div>'
+   +'<div class="kv"><span class="k">اللون <i>COLOR</i></span><span class="v" dir="auto">'+esc(r.attr)+'</span></div>'
+   +'<div class="kv"><span class="k">المقاس <i>SIZE</i></span><span class="v" dir="auto">'+esc(r.size)+'</span></div>'
+   +'<div class="kv"><span class="k">UPC</span><span class="v" dir="ltr" style="letter-spacing:.5px">'+esc(r.upc)+'</span></div>'
+   +'<div class="legend">'
+     +'<span><i class="pd g"></i>3 قطع فأكثر</span>'
+     +'<span><i class="pd y"></i>1–2 قطعة (كمية قليلة)</span>'
+     +'<span><i class="pd r"></i>نفد</span>'
+   +'</div>'
+   +recentBlock();
+}
+function renderMissing(q,isText){
+  cardBody.innerHTML=
+    '<div class="nf">'
+     +'<div class="big">مش موجود فى الشيت</div>'
+     +(isText?'<div class="sub">مفيش صنف وصفه فيه «'+esc(q)+'»</div>':'<div class="code" dir="ltr">'+esc(q)+'</div>')
+     +'<div class="sub">اتأكد من الباركود، أو اكتب جزء من الوصف بدل الرقم.</div>'
+   +'</div>';
+}
+function renderIdle(){
+  cardBody.innerHTML=
+    '<div class="nf" style="color:#6c7278">'
+     +'<div class="big" style="color:#23262a">جاهز</div>'
+     +'<div class="sub">امسح الباركود بالكاميرا، أو اكتب رقم UPC / جزء من الوصف.</div>'
+   +'</div>';
+}
+function blankRow(txt){
+  tb.innerHTML='<tr class="blank"><td colspan="6">'+txt+'</td></tr>';
+  note.innerHTML='';
+  modelCnt.textContent='';
+}
+function renderModel(r){
+  var g=groups[r.desc]||[], show=expanded?g:g.slice(0,20), html='', i, o, st;
+  for(i=0;i<show.length;i++){
+    o=show[i]; st=statusOf(o.qty);
+    html+='<tr'+(o===r?' class="sel"':'')+'>'
+      +'<td dir="ltr" style="text-align:right;letter-spacing:.4px">'+esc(o.upc)+'</td>'
+      +'<td dir="auto">'+esc(o.attr)+'</td>'
+      +'<td dir="auto">'+esc(o.size)+'</td>'
+      +'<td>'+o.price+'</td>'
+      +'<td>'+o.qty+'</td>'
+      +'<td><span class="pill '+st.c+'" style="padding:2px 8px;font-size:10.5px"><span class="pd" style="width:6px;height:6px"></span>'+st.t+'</span></td>'
+      +'</tr>';
+  }
+  tb.innerHTML=html||'<tr class="blank"><td colspan="6">مفيش أصناف تانية لنفس الموديل</td></tr>';
+  modelCnt.textContent=g.length+' صنف';
+  if(g.length>20&&!expanded){
+    note.innerHTML='<span>يوجد <b>'+(g.length-20)+'</b> صنف إضافى لنفس الموديل</span>'
+      +'<button id="showAll">عرض الكل ('+g.length+')</button>';
+    var b=$('showAll'); if(b) b.onclick=function(){expanded=true;renderModel(cur);};
+  } else {
+    note.innerHTML='<span>إجمالى الأصناف لنفس الموديل: <b>'+g.length+'</b></span>'
+      +'<span>الصف المظلل = الصنف المبحوث عنه</span>';
   }
 }
-go.onclick=function(){var p=pw.value;if(!p){err.textContent='اكتب كلمة السر';pw.focus();return}open(p)};
-pw.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go.click()}});
-try{var s=localStorage.getItem(KEY);if(s){pw.value=s;open(s)}}catch(e){}
-window.__IL={installEvent:null,installed:false};
-window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__IL.installEvent=e});
-window.addEventListener('appinstalled',function(){window.__IL.installed=true;window.__IL.installEvent=null});
-if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
+function showItem(r){
+  cur=r; expanded=false;
+  pushRecent(r);
+  renderCard(r); renderModel(r); diag();
+}
+function showMissing(q,isText){
+  cur=null; renderMissing(q,isText);
+  blankRow(isText?'مفيش نتيجة مطابقة':'مفيش صنف بالباركود دا');
+  diag();
+}
+function showIdle(){
+  cur=null; renderIdle();
+  blankRow('امسح باركود أو اكتب جزء من الوصف');
+  diag();
+}
+
+/* ---------- description search ---------- */
+function search(q){
+  var n=normAr(q.trim()), out=[], i, o;
+  if(n.length<2) return out;
+  for(i=0;i<rows.length;i++){ o=rows[i]; if(o.hay.indexOf(n)>=0){ out.push(o); if(out.length>=80) break; } }
+  return out;
+}
+function showResults(list,q){
+  var html='<div class="res-h"><div>'+list.length+(list.length>=80?'+':'')+' نتيجة</div><span>اختار الصنف</span></div>'
+    +'<div class="res-cols"><div>الوصف</div><div>اللون</div><div>المقاس</div><div>UPC</div><div>الحالة</div></div>', i, o, st;
+  var lim=Math.min(list.length,60);
+  for(i=0;i<lim;i++){
+    o=list[i]; st=statusOf(o.qty);
+    html+='<div class="res" data-i="'+rows.indexOf(o)+'">'
+      +'<div class="d" dir="auto">'+esc(o.desc)+'</div>'
+      +'<div class="m" dir="auto">'+esc(o.attr)+'</div>'
+      +'<div class="m" dir="auto">'+esc(o.size)+'</div>'
+      +'<div class="n" dir="ltr">'+esc(o.upc)+'</div>'
+      +'<div class="n"><span class="pill '+st.c+'" style="padding:1px 7px;font-size:10px"><span class="pd" style="width:5px;height:5px"></span>'+st.t+'</span></div>'
+      +'</div>';
+  }
+  if(list.length>lim) html+='<div class="empty">فيه '+list.length+' نتيجة — اكتب حروف أكتر عشان تضيّق البحث</div>';
+  resBox.innerHTML=html; resBox.hidden=false;
+  Array.prototype.forEach.call(resBox.querySelectorAll('.res'),function(el){
+    el.addEventListener('mousedown',function(e){e.preventDefault();pick(rows[+el.getAttribute('data-i')]);});
+  });
+}
+function closeRes(){resBox.hidden=true;resBox.innerHTML=''}
+
+/* ---------- input wiring ---------- */
+function onInput(){
+  var q=inp.value.trim();
+  if(!q){closeRes();showIdle();return}
+  if(/^[0-9]+$/.test(q)){
+    closeRes();
+    var r=findUpc(q);
+    if(r) showItem(r); else showMissing(q,false);
+    return;
+  }
+  var list=search(q);
+  if(list.length) showResults(list,q); else {closeRes();showMissing(q,true)}
+}
+inp.addEventListener('input',onInput);
+inp.addEventListener('keydown',function(e){
+  if(e.key==='Enter'){
+    e.preventDefault();
+    var q=inp.value.trim();
+    if(/^[0-9]+$/.test(q)){ inp.value=''; inp.focus(); }
+    else { var l=search(q); if(l.length) pick(l[0]); }
+  } else if(e.key==='Escape'){ inp.value=''; onInput(); }
+});
+$('clearBtn').addEventListener('click',function(){inp.value='';onInput();inp.focus();});
+cardBody.addEventListener('mousedown',function(e){
+  var el=e.target.closest?e.target.closest('.ri'):null;
+  if(!el) return;
+  e.preventDefault();
+  var r=findUpc(el.getAttribute('data-upc'));
+  if(r) pick(r);
+});
+document.addEventListener('click',function(e){
+  if(!e.target.closest || !e.target.closest('button')){ if(!resBox.contains(e.target)) inp.focus(); }
+});
+
+function pick(r){
+  if(!r) return;
+  inp.value=''; closeRes(); showItem(r); inp.focus();
+}
+
+/* ---------- sound + flash ---------- */
+var actx=null;
+function beep(ok){
+  try{
+    if(!actx){ var AC=window.AudioContext||window.webkitAudioContext; if(AC) actx=new AC(); }
+    if(actx){
+      if(actx.state==='suspended') actx.resume();
+      var t=actx.currentTime, o=actx.createOscillator(), g=actx.createGain();
+      o.type='square';
+      o.frequency.setValueAtTime(ok?1150:300,t);
+      if(ok) o.frequency.setValueAtTime(1580,t+0.075);
+      g.gain.setValueAtTime(0.0001,t);
+      g.gain.exponentialRampToValueAtTime(ok?0.17:0.13,t+0.012);
+      g.gain.exponentialRampToValueAtTime(0.0001,t+(ok?0.2:0.3));
+      o.connect(g); g.connect(actx.destination); o.start(t); o.stop(t+0.34);
+    }
+  }catch(e){}
+  try{ if(navigator.vibrate) navigator.vibrate(ok?45:[35,55,35]); }catch(e){}
+}
+function flash(ok){
+  flashEl.style.background=ok?'#ffffff':'#ffd9d4';
+  flashEl.classList.remove('go');
+  void flashEl.offsetWidth;
+  flashEl.classList.add('go');
+}
+function toast(msg){
+  toastEl.textContent=msg; toastEl.classList.add('go');
+  clearTimeout(toast._t); toast._t=setTimeout(function(){toastEl.classList.remove('go')},2400);
+}
+
+/* ---------- camera ---------- */
+var cam={on:false,stream:null,raf:null,last:null,lastAt:0,ctx:null,cv:null,bd:null,tick:0,hitAt:0,startAt:0,wantW:0,wantH:0};
+function camMsgSet(txt,err){
+  camMsg.style.display=txt?'flex':'none';
+  camMsg.className='cammsg'+(err?' err':'');
+  camMsg.innerHTML=txt||'';
+}
+function camState(txt,ok){
+  camSt.innerHTML=(ok?'<span class="dot"></span>':'')+txt;
+}
+function stopCam(){
+  cam.on=false;
+  if(cam.raf){clearTimeout(cam.raf);cam.raf=null}
+  if(cam.stream){cam.stream.getTracks().forEach(function(t){t.stop()});cam.stream=null}
+  if(video.srcObject){video.srcObject=null}
+  camWrap.classList.remove('on');
+  document.body.classList.remove('camon');
+  camBtn.classList.remove('on');
+  camBtn.innerHTML=CAM_ICON+'بحث بالكاميرا';
+}
+function bdInit(){
+  try{
+    if(!('BarcodeDetector' in window)) return null;
+    var f=window.BarcodeDetector.getSupportedFormats?null:null;
+    return new window.BarcodeDetector({formats:['ean_13','ean_8','upc_a','upc_e','code_128']});
+  }catch(e){ return null }
+}
+function ringAt(){
+  var d=document.createElement('div');
+  d.className='focusring';
+  camWrap.appendChild(d);
+  setTimeout(function(){ try{d.parentNode&&d.parentNode.removeChild(d)}catch(e){} },750);
+}
+function grabFrame(){
+  var v=video;
+  if(!cam.on||!v.videoWidth||v.readyState<2) return null;
+  var W=Math.min(1920,v.videoWidth), H=Math.round(v.videoHeight*W/v.videoWidth);
+  if(!cam.cv){ cam.cv=document.createElement('canvas'); cam.ctx=cam.cv.getContext('2d',{willReadFrequently:true}); }
+  if(cam.cv.width!==W||cam.cv.height!==H){ cam.cv.width=W; cam.cv.height=H; }
+  try{ cam.ctx.drawImage(v,0,0,W,H); return {img:cam.ctx.getImageData(0,0,W,H),W:W,H:H} }catch(e){ return null }
+}
+/* tap the picture = read this frame now (the automatic reading keeps running) */
+function captureNow(second){
+  if(!cam.on) return;
+  if(cam.raf){ clearTimeout(cam.raf); cam.raf=null }
+  if(cam.tapTimer){ clearTimeout(cam.tapTimer); cam.tapTimer=null }
+  var f=grabFrame();
+  if(f){
+    var hit=null;
+    try{ hit=CAMSCAN.scanAll(f.img.data,f.W,f.H,0,0); }catch(e){}
+    if(hit&&hit.code){ onCode(hit.code); if(!cam.raf) loop(); return }
+    if(cam.bd){
+      try{
+        var pr=cam.bd.detect(video);
+        if(pr&&pr.then){ pr.then(function(list){
+          if(list&&list.length&&list[0]&&list[0].rawValue){ onCode(String(list[0].rawValue)); return }
+          if(!second) cam.tapTimer=setTimeout(function(){ captureNow(true) },400);
+        }).catch(function(){}); }
+      }catch(e){}
+    }
+  }
+  if(!second){
+    camState('بقرا اللقطة…',true);
+    cam.tapTimer=setTimeout(function(){ captureNow(true) },400);
+  } else {
+    camState('مفيش باركود فى اللقطة — قرّب أكتر وجرب',false);
+  }
+  if(!cam.raf) loop();
+}
+function focusNow(ev){
+  if(ev&&ev.preventDefault) ev.preventDefault();
+  if(!cam.on||!cam.stream) return;
+  ringAt();
+  var t=cam.stream.getVideoTracks()[0];
+  if(!t||!t.applyConstraints) return;
+  var back={advanced:[{focusMode:'continuous'}]};
+  var one={advanced:[{focusMode:'single-shot'}]};
+  var p=t.applyConstraints(one);
+  if(p&&p.then){ p.then(function(){ setTimeout(function(){ try{t.applyConstraints(back).catch(function(){})}catch(e){} },900) }).catch(function(){
+    try{ t.applyConstraints({advanced:[{pointsOfInterest:[{x:0.5,y:0.5}],focusMode:'single-shot'}]}).catch(function(){}) }catch(e){}
+  }) }
+}
+function startCam(){
+  if(cam.on) return;
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+    camWrap.classList.add('on');
+    camMsgSet('المتصفح دا مش بيدعم الكاميرا. استخدم خانة الباركود فوق، أو افتح البرنامج من لينك https.',true);
+    camBtn.classList.add('on'); camBtn.innerHTML=CAM_ICON+'الكاميرا مش متاحة';
+    return;
+  }
+  camWrap.classList.add('on');
+  document.body.classList.add('camon');
+  camMsgSet('بنفتح الكاميرا…');
+  camState('بيفتح…',false);
+  var want={audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080},advanced:[{focusMode:'continuous'}]}};
+  navigator.mediaDevices.getUserMedia(want)
+  .catch(function(e){
+    if(e&&(e.name==='OverconstrainedError'||e.name==='TypeError'||e.name==='NotSupportedError'||e.name==='ConstraintNotSatisfiedError')){
+      return navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}}});
+    }
+    throw e;
+  })
+  .catch(function(e){
+    if(e&&(e.name==='OverconstrainedError'||e.name==='TypeError'||e.name==='NotSupportedError'||e.name==='ConstraintNotSatisfiedError')){
+      return navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:{ideal:'environment'}}});
+    }
+    throw e;
+  })
+  .then(function(stream){
+    cam.stream=stream; cam.on=true; cam.startAt=Date.now(); cam.hitAt=Date.now(); cam.tick=0;
+    video.srcObject=stream;
+    video.setAttribute('playsinline','');
+    video.setAttribute('muted','');
+    var p=video.play(); if(p&&p.catch) p.catch(function(){});
+    var t=stream.getVideoTracks()[0];
+    if(t&&t.applyConstraints){ try{ t.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){}) }catch(e){} }
+    cam.bd=bdInit();
+    camMsgSet('');
+    camBtn.classList.add('on');
+    camBtn.innerHTML=CAM_ICON+'قفل الكاميرا';
+    camState('بيقرأ… قرّب الباركود',true);
+    if(!cam.cv){ cam.cv=document.createElement('canvas'); cam.ctx=cam.cv.getContext('2d',{willReadFrequently:true}); }
+    loop();
+  })
+  .catch(function(err){
+    var n=(err&&err.name)||'', m;
+    if(n==='NotAllowedError'||n==='SecurityError') m='الصلاحية مرفوضة. اسمح بالكاميرا للصفحة دى من إعدادات المتصفح (أيقونة القفل جنب اللينك) وجرب تانى.';
+    else if(n==='NotFoundError'||n==='OverconstrainedError') m='مفيش كاميرا متاحة على الجهاز دا.';
+    else if(n==='NotReadableError') m='الكاميرا مشغولة ببرنامج تانى. اقفل البرنامج التانى وجرب.';
+    else if(!window.isSecureContext) m='المتصفح بيمنع الكاميرا إلا من لينك https (مش من ملف على الجهاز). استخدم خانة الباركود، أو افتح البرنامج من لينك.';
+    else m='مش قادر أفتح الكاميرا ('+(n||'خطأ')+'). استخدم خانة الباركود.';
+    camMsgSet(m,true);
+    camState('مقفولة',false);
+    camBtn.classList.remove('on');
+    camBtn.innerHTML=CAM_ICON+'بحث بالكاميرا';
+  });
+}
+function onCode(code){
+  if(!code) return;
+  var now=Date.now();
+  if(code===cam.last&&now-cam.lastAt<2500) return;
+  cam.last=code; cam.lastAt=now; cam.hitAt=now;
+  var r=findUpc(code);
+  if(r){
+    flash(true); beep(true); closeRes(); showItem(r);
+    inp.value='';
+    camState('تم ✓ '+r.upc+' — جاهز للتالى',true);
+  } else {
+    flash(false); beep(false); closeRes(); showMissing(code,false);
+    camState('مش فى الشيت: '+code,false);
+  }
+}
+function loop(){
+  if(!cam.on) return;
+  cam.raf=setTimeout(loop,110);
+  var v=video;
+  if(!v.videoWidth||v.readyState<2) return;
+  cam.tick++;
+  /* 1) the browser's own detector, when the device has one */
+  if(cam.bd && cam.tick%2===1){
+    try{
+      var pr=cam.bd.detect(v);
+      if(pr&&pr.then) pr.then(function(list){
+        if(list&&list.length){ for(var i=0;i<list.length;i++){ if(list[i]&&list[i].rawValue){ onCode(String(list[i].rawValue)); return } } }
+      }).catch(function(){});
+    }catch(e){}
+  }
+  /* 2) own decoder over several regions and both orientations, at the camera's own resolution */
+  var W=Math.min(1920, v.videoWidth||1280), H=Math.round((v.videoHeight||720)*W/(v.videoWidth||1280));
+  if(!cam.cv){ cam.cv=document.createElement('canvas'); cam.ctx=cam.cv.getContext('2d',{willReadFrequently:true}); }
+  if(cam.cv.width!==W||cam.cv.height!==H){ cam.cv.width=W; cam.cv.height=H; }
+  var img;
+  try{ cam.ctx.drawImage(v,0,0,W,H); img=cam.ctx.getImageData(0,0,W,H); }catch(e){ return; }
+  var hit=null;
+  try{ hit=CAMSCAN.scanAll(img.data,W,H,(cam.tick>>1)%4,2); }catch(e){}
+  if(hit&&hit.code){ onCode(hit.code); return; }
+  if(cam.tick%40===0 && Date.now()-cam.hitAt>7000){
+    camState('مفيش قراية — قرّب الباركود وثبّت إيدك شوية',false);
+  }
+}
+camBtn.addEventListener('click',function(){ cam.on?stopCam():startCam(); });
+video.addEventListener('pointerdown',function(ev){
+  focusNow(ev);
+  captureNow(false);
+});
+
+/* ---------- diag + boot ---------- */
+function diag(){
+  var tw=document.querySelector('.twrap'), de=document.documentElement;
+  document.documentElement.setAttribute('data-diag',
+    'doc='+de.scrollWidth+'/'+de.clientWidth+
+    ' table='+(tw?tw.scrollWidth+'/'+tw.clientWidth:'na')+
+    ' body='+document.body.scrollHeight+'/'+window.innerHeight);
+}
+window.addEventListener('resize',diag);
+/* ---------- values over the sheet ---------- */
+function applyQty(map,pmap){
+  var i,o,v;
+  map=map||{}; pmap=pmap||{};
+  for(i=0;i<rows.length;i++){
+    o=rows[i];
+    v=map[o.upc]; o.qty=(v===undefined||v===null)?o.base:v;
+    v=pmap[o.upc]; o.price=(v===undefined||v===null)?o.basePrice:v;
+  }
+  if(cur){ var r=upcMap[normU(cur.upc)]; if(r){ cur=r; renderCard(r); renderModel(r) } }
+  diag();
+}
+function reload(){
+  RAW=STORE.raw()||{r:[],d:[],c:[],s:[],a:[]};
+  buildRows();
+  applyQty(STORE.qtyMap(),STORE.priceMap());
+  if(!cur) showIdle();
+  var ic=$('itemCount'); if(ic) ic.textContent=TOTAL;
+}
+
+/* ---------- sync with the server ---------- */
+var ME=null, syncBusy=false;
+function setSync(txt,cls){
+  var el=$('syncChip'); if(!el) return;
+  if(!txt){ el.hidden=true; return }
+  el.hidden=false; el.textContent=txt; el.className='sync'+(cls?(' '+cls):'');
+}
+async function pull(){
+  var all=[], off=0, page, i;
+  for(;;){
+    page=await SB.select('il_items','select=upc,dcs,dsc,sz,atr,price,qty,price0,qty0&order=upc.asc&limit=1000&offset='+off);
+    if(!page||!page.length) break;
+    for(i=0;i<page.length;i++) all.push({upc:page[i].upc,dcs:page[i].dcs,desc:page[i].dsc,size:page[i].sz,
+      attr:page[i].atr,price:page[i].price,qty:page[i].qty,price0:page[i].price0,qty0:page[i].qty0});
+    if(page.length<1000) break;
+    off+=page.length;
+  }
+  if(all.length){ STORE.setSnapshot(all); reload() }
+  return all.length;
+}
+async function flush(){
+  var p=STORE.pending();
+  if(!p.length){ setSync('متزامن','ok'); return 0 }
+  if(!navigator.onLine){ setSync(p.length+' تعديل مستنى النت','wait'); return 0 }
+  if(syncBusy) return 0;
+  syncBusy=true;
+  try{
+    await SB.ready();
+    await SB.rpc('il_apply_edits',{p_rows:p,p_kind:'manual'});
+    STORE.markSyncedAll(p);
+    setSync('متزامن','ok');
+    toast('اتزامن '+p.length+' تعديل');
+    return p.length;
+  }catch(e){
+    if(e.net||e.status>=500){ setSync(p.length+' تعديل مستنى النت','wait') }
+    else { setSync('المزامنة اترفضت','err'); toast('المزامنة اترفضت: '+e.message) }
+    return 0;
+  }finally{ syncBusy=false }
+}
+function sync(){ flush(); }
+async function refreshAll(){
+  if(!SB.isAuthed()) return;
+  try{
+    setSync('بنحدّث…','wait');
+    await SB.ready();
+    await pull();
+    await flush();
+  }catch(e){
+    if(e.net){ var n=STORE.pendingCount(); setSync(n?(n+' تعديل مستنى النت'):'شغال من غير نت','wait') }
+    else setSync('مش قادر يحدّث','err');
+  }
+}
+setInterval(function(){ if(SB.isAuthed()&&ME) refreshAll() },120000);
+window.addEventListener('online',function(){ if(ME) refreshAll() });
+window.addEventListener('offline',function(){ var n=STORE.pendingCount(); setSync(n?(n+' تعديل مستنى النت'):'شغال من غير نت','wait') });
+
+window.APP={
+  items:function(){ return upcMap },
+  all:function(){ return rows },
+  applyQty:applyQty,
+  reload:reload,
+  refresh:function(){ if(cur){ var r=upcMap[normU(cur.upc)]; if(r){ cur=r; renderCard(r); renderModel(r) } } diag() },
+  sync:sync,
+  me:function(){ return ME },
+  toast:toast
+};
+
+/* ---------- login ---------- */
+var appShell=$('appShell'), loginEl=$('login');
+function showLogin(msg){
+  loginEl.hidden=false; appShell.hidden=true;
+  $('lgVer').textContent=VER;
+  $('lgErr').textContent=msg||'';
+  try{ $('lgUser').focus() }catch(e){}
+}
+async function doLogin(){
+  var un=$('lgUser').value.trim(), p=$('lgPass').value, e=$('lgErr'), b=$('lgBtn');
+  if(!un){ e.textContent='اكتب اسم الدخول'; $('lgUser').focus(); return }
+  if(!p){ e.textContent='اكتب كلمة السر'; $('lgPass').focus(); return }
+  e.textContent=''; b.disabled=true; b.textContent='بيدخل…';
+  try{
+    await SB.login(un,p);
+    var pr=await SB.profile();
+    if(!pr||pr.active===false){ SB.logout(); e.textContent='الحساب دا موقوف أو مش موجود. كلم المدير.'; return }
+    STORE.setRole(pr.role);
+    enterApp({name:pr.name||pr.username,user:pr.username,role:pr.role});
+    if(STORE.hasData()) reload();
+    refreshAll();
+  }catch(err){
+    if(err.net) e.textContent='محتاج نت عشان تدخل. اتأكد من الاتصال وجرب تانى.';
+    else if(err.status===400||err.status===401) e.textContent='اسم الدخول أو كلمة السر غلط';
+    else e.textContent='مش قادر أدخل دلوقتي ('+(err.message||'خطأ')+')';
+    $('lgPass').value=''; $('lgPass').focus();
+  }finally{ b.disabled=false; b.textContent='دخول' }
+}
+$('lgBtn').onclick=doLogin;
+$('lgPass').addEventListener('keydown',function(e){ if(e.key==='Enter') doLogin() });
+$('lgUser').addEventListener('keydown',function(e){ if(e.key==='Enter') $('lgPass').focus() });
+
+function enterApp(u){
+  ME=u;
+  loginEl.hidden=true; appShell.hidden=false;
+  var chip=$('uChip');
+  chip.querySelector('b').textContent=u.name||u.user||'';
+  chip.querySelector('i').textContent=(u.role==='admin'?'مدير':'موظف');
+  chip.className='uchip '+(u.role==='admin'?'ad':'em');
+  var admin=(u.role==='admin');
+  $('btnImport').hidden=!admin; $('btnExport').hidden=!admin; $('btnUsers').hidden=!admin; $('btnData').hidden=!admin;
+  applyQty(STORE.qtyMap(),STORE.priceMap());
+  showIdle();
+  inp.focus();
+  diag();
+  var hash=location.hash.replace(/^#/,''), kv={};
+  hash.split('&').forEach(function(p){var a=p.split('=');if(a[0])kv[a[0]]=decodeURIComponent(a[1]||'')});
+  if(kv.upc){ inp.value=kv.upc; onInput(); }
+  else if(kv.q){ inp.value=kv.q; onInput(); }
+  setTimeout(function(){ diag(); },250);
+}
+
+$('btnLogout').onclick=function(){
+  stopCam(); SB.logout(); STORE.setRole(null); ME=null;
+  inp.value=''; showIdle(); closeRes();
+  $('lgPass').value='';
+  setSync('');
+  showLogin();
+};
+$('btnImport').onclick=function(){ IO.openImport() };
+$('btnExport').onclick=function(){ IO.exportXlsx() };
+$('btnUsers').onclick=function(){ IO.openUsers() };
+$('btnData').onclick=function(){ IO.openData() };
+$('uChip').onclick=function(){ IO.openMyPassword() };
+
+/* ---------- install on phone ---------- */
+(function(){
+  var b=$('btnInstall'); if(!b) return;
+  var W=window.__IL||(window.__IL={installEvent:null});
+  function isStandalone(){
+    try{ return (window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true }catch(e){ return false }
+  }
+  function isIOS(){
+    var ua=navigator.userAgent||'';
+    return /iPad|iPhone|iPod/.test(ua)||(/Macintosh/.test(ua)&&navigator.maxTouchPoints>1);
+  }
+  var home=b.parentNode, search=document.querySelector('.search');
+  function place(){
+    var phone=window.innerWidth<=900;
+    if(phone && b.parentNode!==search){ b.className='btn'; search.appendChild(b) }
+    else if(!phone && b.parentNode!==home){ b.className='tbtn'; home.appendChild(b) }
+  }
+  function sync(){ b.hidden=isStandalone(); }
+  window.addEventListener('beforeinstallprompt',function(e){ e.preventDefault(); W.installEvent=e; sync() });
+  window.addEventListener('appinstalled',function(){ W.installed=true; W.installEvent=null; sync(); toast('تم تثبيت البرنامج على الجهاز') });
+  b.onclick=function(){
+    var ev=W.installEvent;
+    if(ev&&ev.prompt){
+      try{ ev.prompt() }catch(e){ W.installEvent=null; IO.installHelp(isIOS()); return }
+      W.installEvent=null;
+      try{
+        ev.userChoice.then(function(r){
+          if(r&&r.outcome==='accepted'){ sync(); toast('بيفتح من الأيقونة على الشاشة الرئيسية') }
+          else toast('التثبيت اتلغى — تقدر تجرب تانى من نفس الزرار');
+        }).catch(function(){});
+      }catch(e){}
+      return;
+    }
+    IO.installHelp(isIOS());
+  };
+  place(); sync();
+  window.addEventListener('resize',place);
 })();
+
+$('verText').textContent=VER;
+$('lgVer').textContent=VER;
+
+(function boot(){
+  var s=SB.session();
+  if(!s||!s.user){ showLogin(); return }
+  (async function(){
+    var pr=null;
+    try{
+      if(!(await SB.ready())){ showLogin(); return }
+      pr=await SB.profile();
+    }catch(e){
+      if(e.net||e.status>=500){
+        var r=STORE.role();
+        if(r&&STORE.hasData()){
+          enterApp({name:'',user:'',role:r});
+          setSync('شغال من غير نت','wait');
+          return;
+        }
+        showLogin('محتاج نت عشان تدخل أول مرة على الجهاز دا');
+        return;
+      }
+      SB.logout(); showLogin(); return;
+    }
+    if(!pr||pr.active===false){ SB.logout(); showLogin('الحساب دا موقوف. كلم المدير.'); return }
+    STORE.setRole(pr.role);
+    enterApp({name:pr.name||pr.username,user:pr.username,role:pr.role});
+    if(STORE.hasData()) reload();
+    refreshAll();
+  })();
+})();
+})();
+
 </script>
 </body>
 </html>
