@@ -518,7 +518,7 @@ td.num{text-align:right}
 <div class="modal" id="modal" hidden><div class="mbox" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 
-<script>window.__VERSION__="20261218-5";</script>
+<script>window.__VERSION__="20261218-6";</script>
 <script>
 /* ---- Supabase: auth + REST, no dependencies, works offline-aware ---- */
 var SB=(function(){
@@ -2053,6 +2053,10 @@ function captureNow(second){
   if(f){
     var hit=null;
     try{ hit=CAMSCAN.scanAll(f.img.data,f.W,f.H,0,0); }catch(e){}
+    if(!hit||!hit.code){
+      var f2=grab(video,0.62);
+      if(f2){ try{ hit=CAMSCAN.scanAll(f2.img.data,f2.W,f2.H,0,0) }catch(e){} }
+    }
     if(hit&&hit.code){ onCode(hit.code); if(!cam.raf) loop(); return }
     if(cam.bd){
       try{
@@ -2113,12 +2117,22 @@ function startCam(){
   })
   .then(function(stream){
     cam.stream=stream; cam.on=true; cam.startAt=Date.now(); cam.hitAt=Date.now(); cam.tick=0;
+    cam.tries=0; cam.grabErr=0; cam.scanErr=0; cam.lastW=0; cam.lastH=0;
     video.srcObject=stream;
     video.setAttribute('playsinline','');
     video.setAttribute('muted','');
     var p=video.play(); if(p&&p.catch) p.catch(function(){});
     var t=stream.getVideoTracks()[0];
     if(t&&t.applyConstraints){ try{ t.applyConstraints({advanced:[{focusMode:'continuous'}]}).catch(function(){}) }catch(e){} }
+    try{
+      var st=t&&t.getSettings?t.getSettings():null;
+      if(st){ cam.srcW=st.width; cam.srcH=st.height }
+      if(st&&st.width&&st.width<1280&&t&&t.applyConstraints){
+        t.applyConstraints({width:{ideal:1920},height:{ideal:1080}}).then(function(){
+          var s2=t.getSettings?t.getSettings():null; if(s2){ cam.srcW=s2.width; cam.srcH=s2.height }
+        }).catch(function(){});
+      }
+    }catch(e){}
     cam.bd=bdInit();
     camMsgSet('');
     camBtn.classList.add('on');
@@ -2155,6 +2169,37 @@ function onCode(code){
     camState('مش فى الشيت: '+code,false);
   }
 }
+function frameSize(v,scale){
+  var vw=v.videoWidth||1280, vh=v.videoHeight||720;
+  var W=Math.round(Math.min(1920,vw)*scale);
+  var H=Math.round(vh*W/vw);
+  return {W:W,H:H};
+}
+function grab(v,scale){
+  var f=frameSize(v,scale);
+  if(!cam.cv){ cam.cv=document.createElement('canvas'); cam.ctx=cam.cv.getContext('2d',{willReadFrequently:true}) }
+  if(cam.cv.width!==f.W||cam.cv.height!==f.H){ cam.cv.width=f.W; cam.cv.height=f.H }
+  try{
+    cam.ctx.drawImage(v,0,0,f.W,f.H);
+    return {img:cam.ctx.getImageData(0,0,f.W,f.H),W:f.W,H:f.H};
+  }catch(e){ cam.grabErr=(cam.grabErr||0)+1; return null }
+}
+function scanFrame(f,phase,phases){
+  var hit=null;
+  try{ hit=CAMSCAN.scanAll(f.img.data,f.W,f.H,phase,phases) }catch(e){ cam.scanErr=(cam.scanErr||0)+1 }
+  cam.tries=(cam.tries||0)+1;
+  cam.lastW=f.W; cam.lastH=f.H;
+  return hit;
+}
+function camDiag(hint){
+  var bits=[];
+  if(cam.srcW) bits.push('كاميرا '+cam.srcW+'×'+cam.srcH);
+  if(cam.lastW&&cam.lastW!==cam.srcW) bits.push('فحص '+cam.lastW+'×'+cam.lastH);
+  if(cam.tries) bits.push('محاولة '+cam.tries);
+  if(cam.grabErr) bits.push('قراءة الصورة فشلت '+cam.grabErr);
+  else if(cam.scanErr) bits.push('فحص فشل '+cam.scanErr);
+  camState((bits.join(' · ')||'بيبدأ…')+(hint?(' — '+hint):''),true);
+}
 function loop(){
   if(!cam.on) return;
   cam.raf=setTimeout(loop,110);
@@ -2170,17 +2215,18 @@ function loop(){
       }).catch(function(){});
     }catch(e){}
   }
-  /* 2) own decoder over several regions and both orientations, at the camera's own resolution */
-  var W=Math.min(1920, v.videoWidth||1280), H=Math.round((v.videoHeight||720)*W/(v.videoWidth||1280));
-  if(!cam.cv){ cam.cv=document.createElement('canvas'); cam.ctx=cam.cv.getContext('2d',{willReadFrequently:true}); }
-  if(cam.cv.width!==W||cam.cv.height!==H){ cam.cv.width=W; cam.cv.height=H; }
-  var img;
-  try{ cam.ctx.drawImage(v,0,0,W,H); img=cam.ctx.getImageData(0,0,W,H); }catch(e){ return; }
-  var hit=null;
-  try{ hit=CAMSCAN.scanAll(img.data,W,H,(cam.tick>>1)%4,2); }catch(e){}
+  /* 2) own decoder: full resolution first, then a smaller frame if nothing reads after a few seconds */
+  var el=Date.now()-cam.startAt;
+  var scale=1;
+  if(el>4000) scale=(cam.tick%6<3)?0.62:1;
+  var f=grab(v,scale);
+  if(!f) return;
+  var hit=scanFrame(f,(cam.tick>>1)%4,2);
   if(hit&&hit.code){ onCode(hit.code); return; }
-  if(cam.tick%40===0 && Date.now()-cam.hitAt>7000){
-    camState('مفيش قراية — قرّب الباركود وثبّت إيدك شوية',false);
+  if(cam.tick%4===0){
+    var late=Date.now()-cam.hitAt>7000;
+    camDiag(late?'قرّب الباركود وثبّت إيدك':'');
+    if(late) camSt.classList.add('late'); else camSt.classList.remove('late');
   }
 }
 camBtn.addEventListener('click',function(){ cam.on?stopCam():startCam(); });
