@@ -1,4 +1,4 @@
-var C='item-lookup-20261218-9';
+var C='item-lookup-20261219-1';
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png'])}).then(function(){return self.skipWaiting()}));
 });
