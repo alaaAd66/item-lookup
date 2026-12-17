@@ -1,4 +1,4 @@
-var C='item-lookup-20261217-2';
+var C='item-lookup-20261217-3';
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','./app.enc'])}).then(function(){return self.skipWaiting()}));
 });
@@ -9,5 +9,10 @@ self.addEventListener('activate',function(e){
 });
 self.addEventListener('fetch',function(e){
   if(e.request.method!=='GET') return;
-  e.respondWith(caches.match(e.request,{ignoreSearch:true}).then(function(r){return r||fetch(e.request)}));
+  e.respondWith(
+    fetch(e.request).then(function(r){
+      if(r&&r.ok){ var copy=r.clone(); caches.open(C).then(function(k){ k.put(e.request,copy).catch(function(){}) }).catch(function(){}) }
+      return r;
+    }).catch(function(){ return caches.match(e.request,{ignoreSearch:true}) })
+  );
 });
