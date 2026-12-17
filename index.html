@@ -518,7 +518,7 @@ td.num{text-align:right}
 <div class="modal" id="modal" hidden><div class="mbox" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 
-<script>window.__VERSION__="20261218-4";</script>
+<script>window.__VERSION__="20261218-5";</script>
 <script>
 /* ---- Supabase: auth + REST, no dependencies, works offline-aware ---- */
 var SB=(function(){
@@ -1959,7 +1959,13 @@ cardBody.addEventListener('mousedown',function(e){
   if(r) pick(r);
 });
 document.addEventListener('click',function(e){
-  if(!e.target.closest || !e.target.closest('button')){ if(!resBox.contains(e.target)) inp.focus(); }
+  var t=e.target;
+  if(!t||!t.closest) return;
+  if(t.closest('button')) return;
+  if(resBox.contains(t)) return;
+  if(t.closest('#modal')) return;
+  if(t.closest('input,select,textarea')) return;
+  inp.focus();
 });
 
 function pick(r){
