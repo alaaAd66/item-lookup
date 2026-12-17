@@ -518,7 +518,7 @@ td.num{text-align:right}
 <div class="modal" id="modal" hidden><div class="mbox" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 
-<script>window.__VERSION__="20261218-1";</script>
+<script>window.__VERSION__="20261218-2";</script>
 <script>
 /* ---- Supabase: auth + REST, no dependencies, works offline-aware ---- */
 var SB=(function(){
@@ -1114,7 +1114,8 @@ function setSnapshot(list){
   for(i=0;i<list.length;i++){
     x=list[i];
     var price=num(x.price), qty=Math.round(num(x.qty));
-    var price0=num(x.price0===undefined?x.price:0), qty0=Math.round(num(x.qty0===undefined?x.qty:0));
+    var price0=((x.price0===undefined||x.price0===null)?price:num(x.price0));
+    var qty0=Math.round((x.qty0===undefined||x.qty0===null)?qty:num(x.qty0));
     r.push([String(x.upc),idx(d,di,x.desc),idx(c,ci,x.dcs),idx(s,si,x.size),idx(a,ai,x.attr),price,qty,price0,qty0]);
     kn[x.upc]=[qty,price];
     if(qty!==qty0) qm[x.upc]=qty;
