@@ -1,4 +1,4 @@
-var C='item-lookup-20261217-3';
+var C='item-lookup-20261217-4';
 self.addEventListener('install',function(e){
   e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','./app.enc'])}).then(function(){return self.skipWaiting()}));
 });
