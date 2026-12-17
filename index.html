@@ -518,7 +518,7 @@ td.num{text-align:right}
 <div class="modal" id="modal" hidden><div class="mbox" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 
-<script>window.__VERSION__="20261218-2";</script>
+<script>window.__VERSION__="20261218-3";</script>
 <script>
 /* ---- Supabase: auth + REST, no dependencies, works offline-aware ---- */
 var SB=(function(){
@@ -586,10 +586,14 @@ function logout(){ save(null) }
 function session(){ return sess }
 function user(){ return sess&&sess.user }
 function isAuthed(){ return !!(sess&&sess.access_token&&sess.user) }
+var refreshing=null;
 async function ready(){
   if(!isAuthed()) return false;
   if(now()<(sess.expires_at||0)-90) return true;
-  try{ await refresh(); return true }
+  if(!refreshing){
+    refreshing=refresh().then(function(){ refreshing=null },function(e){ refreshing=null; throw e });
+  }
+  try{ await refreshing; return isAuthed() }
   catch(e){
     if(e.net) throw e;
     if(e.status===400||e.status===401||e.status===403){ save(null); return false }
