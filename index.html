@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
 <title>بحث الأصناف</title>
+<meta name="theme-color" content="#2b2f33">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="بحث الأصناف">
 <style>
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:#eceae5;background-image:radial-gradient(#d6d2c9 1px,transparent 1px);background-size:22px 22px;
@@ -81,6 +89,9 @@ async function open(p){
 go.onclick=function(){var p=pw.value;if(!p){err.textContent='اكتب كلمة السر';pw.focus();return}open(p)};
 pw.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();go.click()}});
 try{var s=localStorage.getItem(KEY);if(s){pw.value=s;open(s)}}catch(e){}
+window.__IL={installEvent:null,installed:false};
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window.__IL.installEvent=e});
+window.addEventListener('appinstalled',function(){window.__IL.installed=true;window.__IL.installEvent=null});
 if('serviceWorker' in navigator){try{navigator.serviceWorker.register('sw.js').catch(function(){})}catch(e){}}
 })();
 </script>

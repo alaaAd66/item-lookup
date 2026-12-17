@@ -1,6 +1,6 @@
-var C='item-lookup-20261217-4';
+var C='item-lookup-20261217-6';
 self.addEventListener('install',function(e){
-  e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','./app.enc'])}).then(function(){return self.skipWaiting()}));
+  e.waitUntil(caches.open(C).then(function(c){return c.addAll(['./','./app.enc','./manifest.webmanifest','./icon-192.png','./icon-512.png'])}).then(function(){return self.skipWaiting()}));
 });
 self.addEventListener('activate',function(e){
   e.waitUntil(caches.keys().then(function(ks){
