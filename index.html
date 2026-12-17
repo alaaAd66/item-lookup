@@ -525,7 +525,7 @@ td.num{text-align:right}
 <div class="modal" id="modal" hidden><div class="mbox" id="modalBox"></div></div>
 <div class="toast" id="toast"></div>
 
-<script>window.__VERSION__="20261218-8";</script>
+<script>window.__VERSION__="20261218-9";</script>
 <script>
 /* ---- Supabase: auth + REST, no dependencies, works offline-aware ---- */
 var SB=(function(){
@@ -687,8 +687,8 @@ var BC = (function(){
     var sum=0; for(var i=0;i<12;i++) sum+=(+s[i])*(i%2?3:1);
     return ((10-sum%10)%10)===(+s[12]);
   }
-  function decodeBits(bits){
-    var rs=runsOf(bits), s, k, idx, digits, par, res, total;
+  function decode(bits,allowSoft){
+    var rs=runsOf(bits), s, k, idx, digits, par, res, total, softBest=null;
     for(s=0;s<rs.length-59;s++){
       if(rs[s][0]!==1) continue;
       if(!guardOk(rs,s)) continue;
@@ -710,10 +710,12 @@ var BC = (function(){
       if(k<6||total>7.2) continue;
       var pi=P.indexOf(par); if(pi<0) continue;
       var code=''+pi+digits.join('');
-      if(check13(code)) return code;
+      if(check13(code)) return {code:code,soft:false};
+      if(allowSoft&&total<=4.8&&(!softBest||total<softBest.e)) softBest={code:code,e:total};
     }
-    return null;
+    return (allowSoft&&softBest)?{code:softBest.code,soft:true}:null;
   }
+  function decodeBits(bits){ var r=decode(bits,false); return r?r.code:null }
   function grayRow(d,w,y){
     var off=y*w*4, g=new Uint8Array(w), i, v, mn=999, mx=-1;
     for(i=0;i<w;i++){
@@ -751,22 +753,25 @@ var BC = (function(){
     }
     return null;
   }
-  return {scan:scan, check:check13, _d:{decodeBits:decodeBits,runsOf:runsOf,match:match}};
+  return {scan:scan, check:check13, _d:{decodeBits:decodeBits,decode:decode,runsOf:runsOf,match:match}};
 })();
 
 /* ---- frame strategy for the camera: multi-scale / multi-line / transposed scanning ---- */
 var CAMSCAN=(function(){
 'use strict';
 var DEC=(typeof BC!=='undefined')?BC._d.decodeBits:null;
+var DEC2=(typeof BC!=='undefined'&&BC._d.decode)?BC._d.decode:null;
 
 function lum(d,o){ return (d[o]*77+d[o+1]*151+d[o+2]*28)>>8 }
 
-function row(d,W,H,x0,y,span,avg){
-  var g=new Uint8Array(span),i,k,s,cnt,v,mn=255,mx=0,o,yy;
+function row(d,W,H,x0,y,span,avg,slope){
+  var g=new Uint8Array(span),i,k,s,cnt,v,mn=255,mx=0,o,yy,yc;
+  var half=(span-1)/2;
   for(i=0;i<span;i++){
+    yc=slope?Math.round(y+slope*(i-half)):y;
     s=0;cnt=0;
     for(k=0;k<avg;k++){
-      yy=y+k-(avg>>1);
+      yy=yc+k-(avg>>1);
       if(yy<0||yy>=H) continue;
       o=((yy*W)+(x0+i))<<2;
       s+=lum(d,o); cnt++;
@@ -806,27 +811,65 @@ function rev(a){var b=new Uint8Array(a.length);for(var i=0;i<a.length;i++)b[i]=a
 
 var FRACS=[0.5,0.42,0.58,0.33,0.67];
 
+/* a barcode on a tilted label makes a flat scan line leave the bars part way through.
+   measure the tilt of the band, then scan along it. */
+var SLOPES=[0,0.035,-0.035,0.07,-0.07,0.105,-0.105,0.15,-0.15];
+function transitions(g){
+  var t=(g.min+g.max)/2,prev=g[0]<t?1:0,tr=0,i,b;
+  for(i=1;i<g.length;i++){ b=g[i]<t?1:0; if(b!==prev){ tr++; prev=b } }
+  return tr;
+}
+function bestSlope(d,W,H,reg){
+  var best={s:0,score:-1}, i, k, s, g, sc, yc;
+  if(reg.w<40||reg.h<20) return best;
+  for(i=0;i<SLOPES.length;i++){
+    s=SLOPES[i]; sc=0;
+    for(k=-1;k<=1;k++){
+      yc=reg.y+Math.round(reg.h/2)+k*Math.round(reg.h*0.14);
+      g=row(d,W,H,reg.x,yc,reg.w,2,s);
+      if(!g) continue;
+      sc+=transitions(g);
+    }
+    if(sc>best.score) best={s:s,score:sc};
+  }
+  return best;
+}
 function scanRegion(d,W,H,reg,opt){
   opt=opt||{};
   var lines=opt.lines||15, avg=opt.avg||3, fr=opt.fracs||FRACS;
   var rx=reg.x,ry=reg.y,rw=reg.w,rh=reg.h,i,j,g,b,code;
-  for(i=0;i<lines;i++){
-    var f=lines===1?0.5:0.08+0.84*(i/(lines-1));
-    if(opt.transpose){
-      g=col(d,W,H,rx+Math.round((rw-1)*f),ry,rh,avg);
+  if(opt.transpose){
+    for(i=0;i<lines;i++){
+      var ft=lines===1?0.5:0.08+0.84*(i/(lines-1));
+      g=col(d,W,H,rx+Math.round((rw-1)*ft),ry,rh,avg);
       if(!g) continue;
       for(j=0;j<fr.length;j++){
         b=bits(g,fr[j]);
-        code=DEC(b); if(code) return {code:code,line:f,transpose:true};
-        code=DEC(rev(b)); if(code) return {code:code,line:f,transpose:true,rev:true};
+        code=DEC(b); if(code) return {code:code,line:ft,transpose:true};
+        code=DEC(rev(b)); if(code) return {code:code,line:ft,transpose:true,rev:true};
       }
-    } else {
-      g=row(d,W,H,rx,ry+Math.round((rh-1)*f),rw,avg);
+    }
+    return null;
+  }
+  var sl=opt.slope!==undefined?opt.slope:bestSlope(d,W,H,reg).s;
+  var sls=sl?[sl,-sl]:[0];
+  var li,si,yy;
+  if(sl) lines=Math.max(6,Math.round(lines*0.7));
+  for(si=0;si<sls.length;si++){
+    for(i=0;i<lines;i++){
+      var f=lines===1?0.5:0.08+0.84*(i/(lines-1));
+      yy=ry+Math.round((rh-1)*f);
+      g=row(d,W,H,rx,yy,rw,avg,sls[si]);
       if(!g) continue;
       for(j=0;j<fr.length;j++){
         b=bits(g,fr[j]);
-        code=DEC(b); if(code) return {code:code,line:f};
-        code=DEC(rev(b)); if(code) return {code:code,line:f,rev:true};
+        code=DEC(b); if(code) return {code:code,line:f,slope:sls[si]};
+        code=DEC(rev(b)); if(code) return {code:code,line:f,slope:sls[si],rev:true};
+      }
+      if(DEC2){
+        b=bits(g,0.5);
+        var sm=DEC2(b,true); if(sm) return {code:sm.code,soft:true,line:f,slope:sls[si]};
+        sm=DEC2(rev(b),true); if(sm) return {code:sm.code,soft:true,line:f,slope:sls[si],rev:true};
       }
     }
   }
@@ -2065,7 +2108,7 @@ function captureNow(second){
       var f2=grab(video,0.62);
       if(f2){ try{ hit=CAMSCAN.scanAll(f2.img.data,f2.W,f2.H,0,0) }catch(e){} }
     }
-    if(hit&&hit.code){ onCode(hit.code); if(!cam.raf) loop(); return }
+    if(hit&&hit.code){ onCode(hit.code,hit.soft); if(!cam.raf) loop(); return }
     if(cam.bd){
       try{
         var pr=cam.bd.detect(video);
@@ -2162,12 +2205,13 @@ function startCam(){
     camBtn.innerHTML=CAM_ICON+'بحث بالكاميرا';
   });
 }
-function onCode(code){
+function onCode(code,soft){
   if(!code) return;
   var now=Date.now();
   if(code===cam.last&&now-cam.lastAt<2500) return;
   cam.last=code; cam.lastAt=now; cam.hitAt=now;
   var r=findUpc(code);
+  if(!r&&soft){ camState('بيقرأ… لسه',false); return }
   if(r){
     flash(true); beep(true); closeRes(); showItem(r);
     inp.value='';
@@ -2230,7 +2274,7 @@ function loop(){
   var f=grab(v,scale);
   if(!f) return;
   var hit=scanFrame(f,(cam.tick>>1)%4,2);
-  if(hit&&hit.code){ onCode(hit.code); return; }
+  if(hit&&hit.code){ onCode(hit.code,hit.soft); return; }
   if(cam.tick%4===0){
     var late=Date.now()-cam.hitAt>7000;
     camDiag(late?'قرّب الباركود وثبّت إيدك':'');
